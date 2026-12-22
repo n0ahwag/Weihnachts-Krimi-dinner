@@ -62,3 +62,5 @@ fieldset{border:0;padding:0;margin:18px 0}.role{display:block;width:100%;text-al
 .claim{background:#1c3d57;padding:.7em .9em;border-radius:6px}.phone article p+h2,.phone article ol+h2{margin-top:1em}
 .fact{display:block;width:100%;text-align:left;font-weight:400;margin-bottom:10px;border-left:0}.fact small{display:block;opacity:.75;margin-top:2px}.fact.m1{background:var(--gold)}.fact.m1 small{font-weight:700;opacity:1}.fact.m2{background:#8fa3ad}.fact.m2 span{text-decoration:line-through}
 .from{color:var(--gold);font-weight:700;margin:12px 0 6px}.letter{padding:14px 12px 4px}.letter .fact.m0{background:#fff}
+.paper{display:flex;align-items:center;gap:1em;background:var(--red);color:#fff;border-radius:6px;padding:.7em 1em;margin-bottom:1em}.paper>b{font:600 3.4em/1 Grenze}.paper p{margin:0}
+.host .court .faces{gap:2%}.homebox h2{margin-top:1.2em}

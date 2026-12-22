@@ -1,7 +1,7 @@
 # Weihnachts-Krimidinner
 
 Website zum Krimidinner: ein Hauptbildschirm mit Erzähler und Dorfkarte, dazu ein Handy pro Person.
-Enthalten ist bisher nur ein kurzer Übungsfall zum Testen.
+Enthalten sind ein kurzer Übungsfall und der echte Fall. Der echte Fall ist verschlüsselt und öffnet sich nur mit Passwort.
 
 ## GitHub Pages einschalten
 Settings → Pages → Source „Deploy from a branch“ → Branch wählen, Ordner `/docs` → Save.
@@ -17,4 +17,4 @@ In `docs/media/` ablegen, sie erscheinen automatisch: `intro.mp4`, `reveal.mp4`,
 ## Technik
 Statische Seite ohne Build. Der Hauptbildschirm leitet das Spiel, die Handys verbinden sich per WebRTC (PeerJS). Prüfen: `node tools/test.js`.
 
-**Achtung:** Bei einer öffentlichen Seite ist jede Datei lesbar. Der echte Fall darf deshalb nur verschlüsselt hinein.
+**Verschlüsselung:** `docs/sealed/` enthält den echten Fall samt Erzählerstimme, `quellen.enc` die Quelltexte und Druckbögen. Das Passwort steht absichtlich nirgends im Repository.

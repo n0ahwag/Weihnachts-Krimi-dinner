@@ -10,6 +10,8 @@
   function go(s, phase, now, line) { s.phase = phase; s.since = now; s.open = null; if (line) say(s, line); else s.say = null; }
   const pz = (s, p) => s.puzzles[p] || (s.puzzles[p] = { solved: false, tries: 0, hints: 0, last: null });
 
+  const locked = (s, C, p) => (C.places[p].after || 0) > s.visited.length;
+
   function nextStop(s, C, now) { // nach einem Ort: Gang, Karte oder Anklage
     const c = C.courses[s.course];
     if (c && (c.after || 0) <= s.visited.length) return go(s, "course", now, "course" + s.course);
@@ -17,7 +19,7 @@
     s.place = null; go(s, "accuse", now, "accuse");
   }
   function visit(s, C, place, now) {
-    if (!C.places[place] || s.visited.includes(place)) return;
+    if (!C.places[place] || s.visited.includes(place) || locked(s, C, place)) return;
     s.place = place; s.votes = {}; pz(s, place);
     for (const p of Object.values(s.players)) note(p, C, place, "group");
     go(s, "place", now, place);
@@ -61,12 +63,12 @@
         return;
       case "visit": if (host && s.phase === "map") visit(s, C, a.place, now); return;
       case "vote":
-        if (!me || s.phase !== "map" || !C.places[a.place] || s.visited.includes(a.place)) return;
+        if (!me || s.phase !== "map" || !C.places[a.place] || s.visited.includes(a.place) || locked(s, C, a.place)) return;
         s.votes[who] = a.place;
         if (Object.keys(s.players).every(t => s.votes[t])) { const l = leader(s); if (l) visit(s, C, l, now); }
         return;
       case "solo":
-        if (!me || s.phase !== "map" || me.solo === s.chapter || !C.places[a.place] || me.notes.some(n => n.place === a.place && n.kind === "solo")) return;
+        if (!me || s.phase !== "map" || me.solo === s.chapter || !C.places[a.place] || locked(s, C, a.place) || me.notes.some(n => n.place === a.place && n.kind === "solo")) return;
         me.solo = s.chapter; note(me, C, a.place, "solo"); return;
       case "envelope": if (me && s.phase === "course" && !me.opened.includes(s.course)) me.opened.push(s.course); return;
       case "open": if (host && P) s.open = P.objects.some(o => o.id === a.id) ? a.id : null; return;
@@ -84,10 +86,13 @@
         z.hints = a.level; if (a.level === 3) solve(s, z);
         return;
       }
-      case "accuse": if (me && s.phase === "accuse" && C.suspects.some(x => x.id === a.id)) s.accuse[who] = a.id; return;
+      case "accuse": if (me && s.phase === "accuse" && suspects(C).some(x => x.id === a.id) && a.id !== me.role) s.accuse[who] = a.id; return;
     }
   }
   function solve(s, z) { z.solved = true; s.visited.push(s.place); s.open = null; say(s, s.place + "_ok"); }
+
+  // Entweder feste Dorffiguren oder die Mitspielenden selbst
+  const suspects = C => C.suspects || Object.entries(C.roles).map(([id, r]) => ({ id, name: r.name, job: r.job, claim: r.claim }));
 
   function view(s, C, who) {
     const host = who === "host", me = s.players[who], placeNames = {};
@@ -96,19 +101,19 @@
       code: s.code, title: C.title, subtitle: C.subtitle, question: C.question, phase: s.phase, since: s.since, chapter: s.chapter, places: placeNames, visited: s.visited, place: s.place,
       roles: Object.entries(C.roles).map(([id, r]) => { const p = Object.values(s.players).find(p => p.role === id); return { id, name: r.name, job: r.job, look: r.look, player: p ? p.name : null, online: !!(p && p.online) }; }),
       voted: Object.keys(s.phase === "accuse" ? s.accuse : s.votes).filter(t => s.players[t]).map(t => s.players[t].name),
-      votes: count(s.votes), suspects: C.suspects, board: s.visited.map(p => Object.assign({ place: p }, C.places[p].evidence))
+      votes: count(s.votes), suspects: suspects(C), layout: C.layout, locked: Object.keys(C.places).filter(p => locked(s, C, p)), board: s.visited.map(p => Object.assign({ place: p }, C.places[p].evidence))
     };
     if (s.phase === "course") o.course = Object.assign({ n: s.course, of: C.courses.length }, C.courses[s.course]);
     if (s.phase === "place") {
       const P = C.places[s.place], z = pz(s, s.place);
-      o.objects = P.objects; o.open = s.open;
+      o.objects = P.objects; o.open = s.open; o.paper = P.paper || null;
       o.puzzle = { task: P.puzzle.task, format: P.puzzle.format, solved: z.solved, tries: z.tries, last: z.last, level: z.hints, hints: P.puzzle.hints.slice(0, z.hints), solution: z.solved ? P.puzzle.solution : null };
     }
     if (s.phase === "reveal") o.result = { culprit: C.culprit, votes: Object.entries(s.accuse).filter(([t]) => s.players[t]).map(([t, v]) => ({ name: s.players[t].name, id: v })) };
     if (host) o.say = s.say && { id: s.say, n: s.sayN, text: C.narration[s.say] };
     if (me) {
       const r = C.roles[me.role];
-      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] : null, opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] })) };
+      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] || [r.twist] : null, vertraulich: s.phase === "course" && !r.envelopes[s.course], opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] || [], twist: r.envelopes[i] ? null : r.twist })) };
     }
     return o;
   }

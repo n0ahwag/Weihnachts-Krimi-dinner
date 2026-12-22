@@ -1,4 +1,5 @@
-const $ = s => document.querySelector(s), esc = SCENE.esc, app = $("#app"), C = window.CASE;
+const $ = s => document.querySelector(s), esc = SCENE.esc, app = $("#app");
+let C = window.CASE;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const rnd = n => { const A = "ABCDEFGHJKMNPQRSTUVWXYZ"; return Array.from(crypto.getRandomValues(new Uint8Array(n)), b => A[b % A.length]).join(""); };
 const params = new URLSearchParams(location.search);
@@ -21,11 +22,12 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && mo
 /* ---------- Start ---------- */
 function home(msg) {
   mode = "home"; document.body.className = "home"; const old = store.get("krimi-host"), fresh = old && Date.now() - old.at < 432e5 && old.s.phase !== "reveal";
-  const demo = { places: Object.fromEntries(Object.entries(C.places).map(([k, p]) => [k, p.name])), visited: [], votes: {}, phase: "map" };
-  paint(`<div class="homeart">${SCENE.map(demo)}</div><section class="homebox"><h1>${esc(C.title)}</h1><p>${esc(C.subtitle)}</p>
+  const demo = { layout: null, locked: [], places: Object.fromEntries(Object.entries(C.places).map(([k, p]) => [k, p.name])), visited: [], votes: {}, phase: "map" };
+  paint(`<div class="homeart">${SCENE.map(demo)}</div><section class="homebox"><h1>Krimidinner in Tannengrund</h1>
   <form data-form="code"><label for="code">Rundencode vom Hauptbildschirm</label><div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" required><button>Mitspielen</button></div></form>
   ${msg ? `<p class="bad" role="alert">${esc(msg)}</p>` : ""}
-  <div class="or"><button class="ghost" data-act="host">Dieses Gerät als Hauptbildschirm</button>${fresh ? `<button class="ghost" data-act="resume">Runde ${esc(old.s.code)} fortsetzen</button>` : ""}</div></section>`);
+  <h2>Hauptbildschirm starten</h2><form data-form="real"><label for="pass">Heiligabend: Passwort für den echten Fall</label><div class="row"><input id="pass" autocomplete="off" autocapitalize="none" required><button>Öffnen</button></div></form>
+  <div class="or"><button class="ghost" data-act="host">Übungsfall als Hauptbildschirm</button>${fresh ? `<button class="ghost" data-act="resume">Runde ${esc(old.s.code)} fortsetzen</button>` : ""}</div></section>`);
 }
 
 /* ---------- Hauptbildschirm ---------- */
@@ -49,7 +51,7 @@ function startHost(saved) {
   sync();
 }
 function sync() {
-  store.set("krimi-host", { at: Date.now(), s: S }); V = ENGINE.view(S, C, "host"); drawHost(); speak();
+  store.set("krimi-host", { at: Date.now(), s: S, fall: C.id }); V = ENGINE.view(S, C, "host"); drawHost(); speak();
   if (link) link.each(t => ({ t: "view", v: ENGINE.view(S, C, t) }));
 }
 const voice = $("#voice"); let said = 0, talking = false, subs = [];
@@ -59,10 +61,11 @@ function speak(again) {
   const vid = $("#film"); if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
   const parts = V.say.text.match(/[^.!?:]+[.!?:]+/g).map(x => x.trim()), sum = V.say.text.length; let n = 0;
   subs = parts.map(p => { const o = { from: n / sum, text: p }; n += p.length + 1; return o; });
-  window.speechSynthesis?.cancel(); voice.src = `media/voice/${V.say.id}.mp3`; caption(0);
-  voice.play().then(() => ui.mute = false).catch(e => { if (e.name === "NotAllowedError") { ui.mute = true; drawHost(); } });
+  window.speechSynthesis?.cancel(); caption(0); const turn = said;
+  (C.id === "test" ? Promise.resolve(`media/voice/${V.say.id}.mp3`) : clip(V.say.id)).then(src => { if (turn !== said || !V.say) return; voice.src = src; return voice.play(); }).then(() => ui.mute = false).catch(e => { if (e.name === "NotAllowedError") { ui.mute = true; drawHost(); } });
 }
 voice.onerror = () => { if (!V?.say || !window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(V.say.text); u.lang = "de-DE"; u.rate = .92; u.pitch = .8; u.onstart = () => talk(true); u.onend = () => talk(false); u.onboundary = e => caption(e.charIndex / V.say.text.length); speechSynthesis.speak(u); };
+const clips = {}, clip = id => clips[id] ||= C.voice[id] ? VAULT.audio(C.voice[id]) : Promise.resolve("fehlt.mp3");
 const talk = b => { talking = b; document.body.classList.toggle("talking", b); const p = $("#pause"); if (p) p.textContent = b ? "Anhalten" : "Weiterhören"; };
 voice.onplay = () => talk(true); voice.onpause = voice.onended = () => talk(false);
 voice.ontimeupdate = () => voice.duration && caption(voice.currentTime / voice.duration);
@@ -74,6 +77,7 @@ const people = () => `<ul class="people">${V.roles.map(r => `<li class="${r.onli
 const lines = o => o.lines ? `<ol class="lines ${o.kind}">${o.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ol>` : `<p>${esc(o.text)}</p>`;
 const marks = () => { const m = store.get("krimi-marks"); return m && m.code === V.code ? m.on : {}; };
 const facts = l => l.map(x => { const k = marks()[x] || 0; return `<button class="note fact m${k}" data-act="mark" data-id="${esc(x)}"><span>${esc(x)}</span><small>${["Nicht bewertet", "Wichtig", "Unwichtig"][k]}</small></button>`; }).join("");
+const paper = () => V.paper && !V.puzzle.solved ? `<div class="paper"><b>${esc(V.paper.env)}</b><p>Öffnet jetzt <strong>Umschlag ${esc(V.paper.env)}</strong>.${V.paper.hide ? `<br>Holt außerdem <strong>${esc(V.paper.hide)}</strong>.` : ""}</p></div>` : "";
 const claim = () => { const s = V.suspects.find(s => s.place === V.place); return s ? `<p class="claim"><b>${esc(s.name)} sagt:</b> ${esc(s.claim)}</p>` : ""; };
 const next = (t, off) => `<button class="go" data-act="next" ${off ? "disabled" : ""}>${t}</button>`;
 const film = n => media[n] ? `<video id="film" src="${media[n]}" muted playsinline autoplay></video>` : null;
@@ -88,7 +92,7 @@ function drawHost() {
   if (p === "place") {
     const z = V.puzzle, o = V.objects.find(o => o.id === V.open), names = ["Einfacher Hinweis", "Fortgeschrittener Hinweis", "Lösung zeigen"], last = V.board[V.board.length - 1];
     main = `<div class="stage">${SCENE.room(V, media[`place-${V.place}.jpg`])}${o ? `<div class="card" role="dialog" aria-label="${esc(o.name)}"><h2>${esc(o.name)}</h2>${lines(o)}<button data-act="close">Zurück in den Raum</button></div>` : ""}</div><aside><h1>${esc(V.places[V.place])}</h1>
-    ${z.solved ? `<p class="good">Gelöst! ${esc(z.solution)}</p><div class="proof"><h2>${esc(last.title)}</h2><p>${esc(last.text)}</p></div>${next("Weiter")}` : `${claim()}<p><b>${esc(z.task)}</b></p><form data-form="answer"><label for="ans">Eure Lösung (${esc(z.format)})</label><div class="row"><input id="ans" autocomplete="off" required><button>Prüfen</button></div></form>${z.tries ? `<p class="bad" role="alert">„${esc(z.last)}“ passt leider nicht.</p>` : ""}
+    ${z.solved ? `<p class="good">Gelöst! ${esc(z.solution)}</p><div class="proof"><h2>${esc(last.title)}</h2><p>${esc(last.text)}</p></div>${next("Weiter")}` : `${paper()}${claim()}<p><b>${esc(z.task)}</b></p><form data-form="answer"><label for="ans">Eure Lösung (${esc(z.format)})</label><div class="row"><input id="ans" autocomplete="off" required><button>Prüfen</button></div></form>${z.tries ? `<p class="bad" role="alert">„${esc(z.last)}“ passt leider nicht.</p>` : ""}
     <h2>Kommt ihr nicht weiter?</h2><ol class="hints">${names.map((n, i) => `<li>${i < z.level ? `<b>${n}</b> ${esc(z.hints[i])}` : ui.ask === i + 1 ? `<span>${i === 2 ? "Wirklich die ganze Lösung zeigen?" : "Alle einverstanden?"}</span> <button data-act="hint" data-id="${i + 1}">Ja, zeigen</button> <button class="ghost" data-act="ask" data-id="0">Nein</button>` : `<button class="ghost" data-act="ask" data-id="${i + 1}" ${i === z.level ? "" : "disabled"}>${n}</button>`}</li>`).join("")}</ol>`}</aside>`;
   }
   if (p === "accuse") main = `<div class="stage full court"><h1>${esc(V.question)}</h1><div class="faces">${V.suspects.map(face).join("")}</div><p>${V.voted.length} von ${joined} haben abgestimmt${V.voted.length ? ": " + V.voted.map(esc).join(", ") : ""}</p>${next("Auflösung ansehen", !V.voted.length)}<details><summary>Alle Beweise noch einmal ansehen</summary><div class="proofs">${V.board.map(b => `<div class="proof"><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></div>`).join("")}</div></details></div>`;
@@ -96,7 +100,7 @@ function drawHost() {
   const btn = { intro: "Zu Tisch", course: "Wir sind fertig, weiter" }[p];
   paint(`<div class="wrap ${p}">${main}</div>${V.say ? `<footer>${SCENE.guard}<div class="speech"><b>Der Nachtwächter</b><p id="sub">${esc(ui.sub)}</p></div><div class="ctl">${ui.mute ? `<button data-act="again">Ton einschalten</button>` : `<button class="ghost" id="pause" data-act="pause">${talking ? "Anhalten" : "Weiterhören"}</button><button class="ghost" data-act="again">Von vorn</button>`}${btn ? next(btn) : ""}</div><p class="small">Code ${V.code}</p></footer>` : ""}`); tickClock();
 }
-function face(s, i) { const c = [["#eab997", "#b5533c"], ["#e2ac88", "#365a6b"], ["#f0c4a4", "#7c2f35"]][i % 3], hat = ["M52 58q-14-40 48-44 62 4 48 44z", "M56 66q0-46 44-46t44 46q-44-24-88 0z", "M62 44h76v-34H62zM46 44h108v10H46z"][i % 3]; return `<figure><svg viewBox="0 0 200 180" aria-hidden="true"><path fill="${c[1]}" d="M28 180q4-60 72-60t72 60z"/><circle cx="100" cy="82" r="42" fill="${c[0]}"/><path fill="${["#fff", "#6b5648", "#1b2730"][i % 3]}" d="${hat}"/><path stroke="#2a1c17" stroke-width="6" stroke-linecap="round" fill="none" d="M84 78v3m32-3v3M86 104q14 ${[12, -6, 8][i % 3]} 28 0"/></svg><figcaption><b>${esc(s.name)}</b><br>${esc(s.job)}</figcaption></figure>`; }
+function face(s, i) { const c = [["#eab997", "#b5533c"], ["#e2ac88", "#365a6b"], ["#f0c4a4", "#7c2f35"], ["#e8b48e", "#5b4a7a"], ["#d9a37c", "#2f6b5a"]][i % 5], hat = ["M52 58q-14-40 48-44 62 4 48 44z", "M56 66q0-46 44-46t44 46q-44-24-88 0z", "M62 44h76v-34H62zM46 44h108v10H46z", "M54 70q-6-56 46-56t46 56q-8-26-46-28-38 2-46 28z", "M50 52q50-26 100 0l-6-12q-6-28-44-28t-44 28z"][i % 5]; return `<figure><svg viewBox="0 0 200 180" aria-hidden="true"><path fill="${c[1]}" d="M28 180q4-60 72-60t72 60z"/><circle cx="100" cy="82" r="42" fill="${c[0]}"/><path fill="${["#fff", "#6b5648", "#1b2730", "#d8a848", "#8a3b2c"][i % 5]}" d="${hat}"/><path stroke="#2a1c17" stroke-width="6" stroke-linecap="round" fill="none" d="M84 78v3m32-3v3M86 104q14 ${[12, -6, 8, 14, 4][i % 5]} 28 0"/></svg><figcaption><b>${esc(s.name)}</b><br>${esc(s.job)}</figcaption></figure>`; }
 function tickClock() { const e = $("#clock"); if (e && V) { const s = Math.max(0, Math.floor((Date.now() - V.since) / 1000)); e.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); } }
 setInterval(tickClock, 1000);
 
@@ -114,11 +118,11 @@ function startPhone(code) {
 function drawPhone() {
   if (!V.me) return paint(`<section class="pick"><h1>Wer möchtest du sein?</h1><form data-form="join"><label for="name">Dein Vorname</label><input id="name" maxlength="24" autocomplete="given-name" required><fieldset><legend>Deine Rolle</legend>${V.roles.map(r => `<button type="button" class="role ${ui.role === r.id ? "sel" : ""}" data-act="role" data-id="${r.id}" aria-pressed="${ui.role === r.id}" ${r.online ? "disabled" : ""}><b>${esc(r.name)}</b><span>${esc(r.job)}</span><small>${r.online ? "Schon vergeben an " + esc(r.player) : r.player ? esc(r.player) + " ist getrennt, Rolle übernehmen" : "Kostümidee: " + esc(r.look)}</small></button>`).join("")}</fieldset>${ui.err ? `<p class="bad" role="alert">${esc(ui.err)}</p>` : ""}<button class="go" ${ui.role ? "" : "disabled"}>Rolle annehmen</button></form></section>`);
   const m = V.me, p = V.phase; let h = "";
-  if (ui.tab === "book") h = `<h1>Notizbuch</h1><p>Tippe auf eine Notiz, um sie als wichtig oder unwichtig zu markieren. Das siehst nur du.</p><h2>Deine Beobachtungen</h2>${facts([...m.memories, ...m.opened.flatMap(o => o.text)])}${V.board.length || m.notes.length ? [...new Set([...V.visited, ...m.notes.map(n => n.place)])].map(k => `<section class="page"><h2>${esc(V.places[k])}</h2>${V.board.filter(b => b.place === k).map(b => `<div class="proof"><b>${esc(b.title)}</b><p>${esc(b.text)}</p></div>`).join("")}${m.notes.filter(n => n.place === k).map(n => `<p class="from">${n.kind === "solo" ? "Allein entdeckt" : "Nur dir aufgefallen"}</p>${facts(n.text)}`).join("")}</section>`).join("") : "<p>Sobald ihr Orte besucht, kommen hier Funde und Beweise dazu.</p>"}<h1>Die Verdächtigen</h1>${V.suspects.map(s => `<section class="page"><h2>${esc(s.name)}, ${esc(s.job)}</h2><p>${esc(s.about)}</p><p class="claim"><b>Aussage:</b> ${esc(s.claim)}</p></section>`).join("")}`;
-  else if (ui.tab === "me") h = `<h1>${esc(m.char)}</h1><p class="lead">${esc(m.job)}</p><p>${esc(m.about)}</p>${m.profile.map(([a, b]) => `<h2>${esc(a)}</h2><p>${esc(b)}</p>`).join("")}<h2>Wo du heute Abend warst</h2><ol class="time">${m.alibi.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol><h2>Was du über die anderen denkst</h2>${m.people.map(([a, b]) => `<p><b>${esc(a)}:</b> ${esc(b)}</p>`).join("")}<h2>Kostümidee</h2><p>${esc(m.look)}</p><button class="seal" data-act="peek" aria-expanded="${ui.peek}">${ui.peek ? `<b>Dein Geheimnis</b>${esc(m.secret)}<small>Zum Verdecken tippen</small>` : "<b>Dein Geheimnis</b>Zum Aufdecken tippen. Lass niemanden mitlesen!"}</button>`;
+  if (ui.tab === "book") h = `<h1>Notizbuch</h1><p>Tippe auf eine Notiz, um sie als wichtig oder unwichtig zu markieren. Das siehst nur du.</p><h2>Deine Beobachtungen</h2>${facts([...m.memories, ...m.opened.flatMap(o => o.text)])}${V.board.length || m.notes.length ? [...new Set([...V.visited, ...m.notes.map(n => n.place)])].map(k => `<section class="page"><h2>${esc(V.places[k])}</h2>${V.board.filter(b => b.place === k).map(b => `<div class="proof"><b>${esc(b.title)}</b><p>${esc(b.text)}</p></div>`).join("")}${m.notes.filter(n => n.place === k).map(n => `<p class="from">${n.kind === "solo" ? "Allein entdeckt" : "Nur dir aufgefallen"}</p>${facts(n.text)}`).join("")}</section>`).join("") : "<p>Sobald ihr Orte besucht, kommen hier Funde und Beweise dazu.</p>"}<h1>Unter Verdacht</h1>${V.suspects.map(s => `<section class="page"><h2>${esc(s.name)}, ${esc(s.job)}</h2>${s.about ? `<p>${esc(s.about)}</p>` : ""}<p class="claim"><b>Aussage:</b> ${esc(s.claim)}</p></section>`).join("")}`;
+  else if (ui.tab === "me") h = `<h1>${esc(m.char)}</h1><p class="lead">${esc(m.job)}</p><p>${esc(m.about)}</p>${m.profile.map(([a, b]) => `<h2>${esc(a)}</h2><p>${esc(b)}</p>`).join("")}<h2>Wo du heute Abend warst</h2><ol class="time">${m.alibi.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol><h2>Was du über die anderen denkst</h2>${m.people.map(([a, b]) => `<p><b>${esc(a)}:</b> ${esc(b)}</p>`).join("")}<h2>Kostümidee</h2><p>${esc(m.look)}</p><button class="seal" data-act="peek" aria-expanded="${ui.peek}">${ui.peek ? `<b>Dein Geheimnis</b>${esc(m.secret)}${m.opened.filter(o => o.twist).map(o => `<br><br>${esc(o.twist)}`).join("")}<small>Zum Verdecken tippen</small>` : "<b>Dein Geheimnis</b>Zum Aufdecken tippen. Lass niemanden mitlesen!"}</button>`;
   else if (p === "lobby") h = `<h1>Willkommen, ${esc(m.name)}</h1><p>Du spielst <b>${esc(m.char)}</b>. Unter „Rolle“ steht, wer du bist. Im Notizbuch steht, was du beobachtet hast. Manches davon ist wichtig, manches führt in die Irre. Was du erzählst, entscheidest du. Danach geht es am Hauptbildschirm los.</p><p>Verschweigen ist erlaubt. Auf direkte Fragen antwortest du ehrlich.</p>${people()}`;
   else if (p === "intro") h = `<h1>Hört gut zu</h1><p>Der Nachtwächter erzählt am Hauptbildschirm. Danach geht es zu Tisch.</p>`;
-  else if (p === "course") h = `<h1>${esc(V.course.name)}</h1><p>Guten Appetit! Dir ist noch etwas eingefallen.</p>${m.envelope ? `<div class="letter">${facts(m.envelope)}</div>` : `<button class="envelope" data-act="envelope"><svg viewBox="0 0 300 190" aria-hidden="true"><path fill="#f3e3c3" d="M0 0h300v190H0z"/><path fill="#dfc99c" d="M0 0l150 110L300 0v14L150 126 0 14z"/><circle cx="150" cy="112" r="26" fill="#c8372d"/><path fill="#ffc857" d="m150 95 5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z"/></svg><b>Umschlag öffnen</b></button>`}<p>${V.course.talk.map(esc).join(" ")}</p>`;
+  else if (p === "course") h = `<h1>${esc(V.course.name)}</h1><p>Guten Appetit! ${m.vertraulich ? "Eine vertrauliche Nachricht ist für dich da. Lies sie allein und verzieh keine Miene." : "Dir ist noch etwas eingefallen."}</p>${m.envelope ? `<div class="letter">${m.vertraulich ? `<p>${esc(m.envelope[0])}</p>` : facts(m.envelope)}</div>` : `<button class="envelope" data-act="envelope"><svg viewBox="0 0 300 190" aria-hidden="true"><path fill="#f3e3c3" d="M0 0h300v190H0z"/><path fill="#dfc99c" d="M0 0l150 110L300 0v14L150 126 0 14z"/><circle cx="150" cy="112" r="26" fill="#c8372d"/><path fill="#ffc857" d="m150 95 5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z"/></svg><b>Umschlag öffnen</b></button>`}<p>${V.course.talk.map(esc).join(" ")}</p>`;
   else if (p === "map") {
     const k = ui.sheet, solo = m.notes.find(n => n.place === k && n.kind === "solo");
     h = `<h1>Wohin?</h1><p>${m.soloLeft ? "Tippe auf einen Ort. Einen davon darfst du jetzt allein untersuchen." : "Tippe auf einen Ort und stimme ab, wohin alle gemeinsam gehen."}</p>${SCENE.map(V, { pick: "sheet", mine: m.vote || k })}
@@ -126,10 +130,10 @@ function drawPhone() {
   }
   else if (p === "place") {
     const z = V.puzzle, n = m.notes.find(n => n.place === V.place && n.kind === "group"), b = V.board.find(b => b.place === V.place);
-    h = `<h1>${esc(V.places[V.place])}</h1>${n ? `<p class="from">Nur dir fällt auf</p>${facts(n.text)}` : ""}${z.solved ? `<p class="good">Gelöst! ${esc(z.solution)}</p><div class="proof"><b>${esc(b.title)}</b><p>${esc(b.text)}</p></div>` : `${claim()}<p><b>${esc(z.task)}</b></p>${V.objects.filter(o => o.puzzle).map(o => `<section class="page"><h2>${esc(o.name)}</h2>${lines(o)}</section>`).join("")}<form data-form="answer"><label for="ans">Lösung (${esc(z.format)})</label><div class="row"><input id="ans" autocomplete="off" required><button>Prüfen</button></div></form>${z.tries ? `<p class="bad" role="alert">„${esc(z.last)}“ passt leider nicht.</p>` : ""}${z.hints.map((x, i) => `<p class="hint"><b>${i ? "Fortgeschrittener" : "Einfacher"} Hinweis</b><br>${esc(x)}</p>`).join("")}`}`;
+    h = `<h1>${esc(V.places[V.place])}</h1>${n ? `<p class="from">Nur dir fällt auf</p>${facts(n.text)}` : ""}${z.solved ? `<p class="good">Gelöst! ${esc(z.solution)}</p><div class="proof"><b>${esc(b.title)}</b><p>${esc(b.text)}</p></div>` : `${paper()}${claim()}<p><b>${esc(z.task)}</b></p>${V.objects.filter(o => o.puzzle).map(o => `<section class="page"><h2>${esc(o.name)}</h2>${lines(o)}</section>`).join("")}<form data-form="answer"><label for="ans">Lösung (${esc(z.format)})</label><div class="row"><input id="ans" autocomplete="off" required><button>Prüfen</button></div></form>${z.tries ? `<p class="bad" role="alert">„${esc(z.last)}“ passt leider nicht.</p>` : ""}${z.hints.map((x, i) => `<p class="hint"><b>${i ? "Fortgeschrittener" : "Einfacher"} Hinweis</b><br>${esc(x)}</p>`).join("")}`}`;
   }
-  else if (p === "accuse") h = `<h1>${esc(V.question)}</h1><p>Deine Stimme bleibt bis zur Auflösung geheim. Du kannst sie noch ändern.</p><div class="faces">${V.suspects.map((s, i) => `<button class="face ${m.accuse === s.id ? "sel" : ""}" data-act="accuse" data-id="${s.id}" aria-pressed="${m.accuse === s.id}">${face(s, i)}</button>`).join("")}</div>`;
-  else if (p === "reveal") h = `<h1>${m.accuse === V.result.culprit ? "Du lagst richtig!" : "Knapp daneben"}</h1><p>Die ganze Geschichte erzählt der Nachtwächter am Hauptbildschirm.</p>`;
+  else if (p === "accuse") h = `<h1>${esc(V.question)}</h1><p>Deine Stimme bleibt bis zur Auflösung geheim. Du kannst sie noch ändern.</p><div class="faces">${V.suspects.map((s, i) => s.id === m.role ? "" : `<button class="face ${m.accuse === s.id ? "sel" : ""}" data-act="accuse" data-id="${s.id}" aria-pressed="${m.accuse === s.id}">${face(s, i)}</button>`).join("")}</div>`;
+  else if (p === "reveal") h = m.role === V.result.culprit ? `<h1>${V.result.votes.filter(v => v.id === m.role).length * 2 > V.result.votes.length ? "Sie haben dich überführt" : "Du bist davongekommen"}</h1><p>Die ganze Geschichte erzählt der Nachtwächter am Hauptbildschirm.</p>` : `<h1>${m.accuse === V.result.culprit ? "Du lagst richtig!" : "Knapp daneben"}</h1><p>Die ganze Geschichte erzählt der Nachtwächter am Hauptbildschirm.</p>`;
   const main = { map: "Karte", place: "Vor Ort", course: "Zu Tisch", accuse: "Anklage" }[p] || "Spiel";
   paint(`<article>${h}</article><nav>${[["main", main], ["book", "Notizbuch"], ["me", "Rolle"]].map(([k, n]) => `<button data-act="tab" data-id="${k}" ${ui.tab === k ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav>`);
 }
@@ -137,7 +141,7 @@ function drawPhone() {
 /* ---------- Bedienung ---------- */
 const redraw = () => mode === "host" ? drawHost() : V && drawPhone();
 const DO = {
-  host: () => startHost(), resume: () => startHost(store.get("krimi-host").s), fresh: () => { store.set("krimi-host", null); location.href = location.pathname + (params.get("broker") ? "?broker=" + params.get("broker") : ""); },
+  host: () => startHost(), resume: async () => { const o = store.get("krimi-host"); if (o.fall && o.fall !== "test") try { C = await VAULT.load(store.get("krimi-pass")); } catch { return home("Bitte gib das Passwort noch einmal ein."); } startHost(o.s); }, fresh: () => { store.set("krimi-host", null); location.href = location.pathname + (params.get("broker") ? "?broker=" + params.get("broker") : ""); },
   home: () => { link.stop(); net(""); home(); },
   next: () => { ui.ask = null; act({ type: "next" }); }, visit: id => { ui.ask = null; act({ type: "visit", place: id }); },
   open: id => act({ type: "open", id }), close: () => act({ type: "open", id: null }),
@@ -154,6 +158,7 @@ app.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") 
 app.addEventListener("submit", e => {
   e.preventDefault(); const f = e.target.dataset.form;
   if (f === "code") startPhone($("#code").value);
+  if (f === "real") { const p = $("#pass").value, o = store.get("krimi-host"); VAULT.load(p).then(c => { store.set("krimi-pass", p); C = c; startHost(o && o.fall === c.id && Date.now() - o.at < 432e5 && o.s.phase !== "lobby" && o.s.phase !== "reveal" ? o.s : null); }).catch(() => home("Das Passwort stimmt nicht.")); }
   if (f === "join" && ui.role) link.send({ t: "join", role: ui.role, name: $("#name").value });
   if (f === "answer") { const v = $("#ans").value; $("#ans").value = ""; act({ type: "answer", text: v }); }
 });
