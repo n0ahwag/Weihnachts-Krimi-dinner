@@ -58,3 +58,5 @@ fieldset{border:0;padding:0;margin:18px 0}.role{display:block;width:100%;text-al
 .letter{background:var(--paper);color:var(--ink);padding:22px 20px 14px;border-radius:4px;margin-bottom:20px;font-size:1.1em;animation:drop .5s ease-out}@keyframes drop{from{transform:translateY(-30px) rotate(-3deg);opacity:0}}
 .phone .faces{display:grid;gap:10px}.face{background:#1c3d57;color:var(--snow);font-weight:400}.face figure{display:flex;align-items:center;gap:14px;margin:0;text-align:left}.face svg{height:84px}.face.sel{background:var(--gold);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.time{list-style:none;padding:0;margin-bottom:22px}.time li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #ffffff30}.time b{color:var(--gold);flex:0 0 3.2em}
+.claim{background:#1c3d57;padding:.7em .9em;border-radius:6px}.phone article p+h2,.phone article ol+h2{margin-top:1em}.letter h2{color:var(--red)}
