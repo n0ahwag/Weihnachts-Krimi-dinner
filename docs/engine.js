@@ -108,7 +108,7 @@
     if (host) o.say = s.say && { id: s.say, n: s.sayN, text: C.narration[s.say] };
     if (me) {
       const r = C.roles[me.role];
-      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, secret: r.secret, notes: me.notes, soloLeft: s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] : null, opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] })) };
+      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] : null, opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] })) };
     }
     return o;
   }

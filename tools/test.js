@@ -5,6 +5,7 @@ a.deepStrictEqual(E.audit(C), []);
 const L = C.places; // Rätsel aus dem sichtbaren Material nachrechnen
 a.strictEqual(L.baeckerei.objects[0].lines.map(x => x[0]).join(""), L.baeckerei.puzzle.answers[0]);
 a.strictEqual(L.kirche.objects[0].lines.map(n => String.fromCharCode(64 + +n)).join(""), L.kirche.puzzle.answers[0]);
+for (const r of Object.values(C.roles)) for (const l of [r.memories, ...r.envelopes, ...Object.values(r.solo), ...Object.values(r.group)]) a.ok(Array.isArray(l) && l.length >= 2);
 const s = E.create("ABCD"), h = x => E.act(s, C, "host", x), p = (t, x) => E.act(s, C, t, x);
 h({ type: "next" }); a.strictEqual(s.phase, "lobby");
 a.strictEqual(E.join(s, C, "t1", "tannenberg", "A"), null);
@@ -17,7 +18,7 @@ p("t1", { type: "solo", place: "rathaus" }); p("t1", { type: "solo", place: "kir
 p("t1", { type: "vote", place: "kirche" }); p("t2", { type: "vote", place: "rathaus" }); a.strictEqual(s.phase, "map");
 p("t2", { type: "vote", place: "kirche" }); a.strictEqual(s.place, "kirche");
 const leak = JSON.stringify(E.view(s, C, "t1"));
-for (const w of ["LEITER", "A ist 1", "culprit", C.roles.flocke.secret, C.roles.flocke.group.kirche]) a.ok(!leak.includes(w), "Verrät: " + w);
+for (const w of ["LEITER", "A ist 1", "culprit", C.roles.flocke.secret, C.roles.flocke.group.kirche[0], C.roles.flocke.memories[0]]) a.ok(!leak.includes(w), "Verrät: " + w);
 p("t1", { type: "hint", level: 1 }); a.strictEqual(s.puzzles.kirche.hints, 0);
 p("t1", { type: "answer", text: "falsch" }); h({ type: "next" }); a.strictEqual(s.phase, "place");
 p("t2", { type: "answer", text: " leiter! " }); a.ok(s.puzzles.kirche.solved);

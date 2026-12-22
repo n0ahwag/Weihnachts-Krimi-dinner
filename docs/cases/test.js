@@ -19,257 +19,248 @@ window.CASE = {
     accuse: "Nun wird es ernst. Legt die Löffel hin und nehmt eure Handys. Jeder stimmt für sich ab, ganz geheim. Wer hat den Stern gestohlen?",
     reveal: "Es war Konrad Amtmann, unser Bürgermeister. Berta öffnete alle zehn Minuten ihren Ofen. Veit läutete jede Viertelstunde die Glocken. Nur der Bürgermeister war angeblich allein in einer Sitzung. Er lieh die Leiter um zehn vor sechs und brachte sie um zehn nach sieben zurück. Und der Pfandschein im Tresor verrät den Grund: Die Dorfkasse war leer, und der Stern sollte sie füllen. Der Stern hängt nun wieder an seinem Platz. Und Konrad? Der spült heute ab. Frohe Weihnachten aus Tannengrund!"
   },
+  // Beobachtungen stehen absichtlich ohne Gewichtung: Wichtiges, falsche Fährten und Belangloses gemischt.
   roles: {
-    tannenberg: {
-      name: "Tannenberg", job: "Kriminalkommissariat, eigentlich im Urlaub", look: "Mantel, Notizblock, kalte Pfeife",
-      about: "Du bist seit 22 Jahren bei der Kriminalpolizei in der Stadt. Drei Tage Tannengrund sollten es werden: ausschlafen, Suppe essen, keine Leichen. Der Koffer stand noch keine Stunde im Gasthaus „Zum Hirschen“, da war der Stern weg. Eigentlich geht dich das nichts an. Aber eigentlich hast du auch noch nie einen Fall liegen lassen.",
-      profile: [
-  [
-    "So bist du",
-    "Ruhig, trocken, aufmerksam. Du siehst jeden Krümel auf einem Kragen, vergisst aber jeden Namen. Berta nennst du deshalb beharrlich „Frau Kuchen“. Wenn du nachdenkst, ziehst du an deiner Pfeife, obwohl sie seit Jahren kalt ist."
-  ],
-  [
-    "Dein Spruch",
-    "„Interessant. Sehr interessant.“ Du sagst ihn auch dann, wenn gar nichts interessant ist."
-  ],
-  [
-    "Warum du hier bist",
-    "Deine Schwester hat dir die Reise geschenkt, mit den Worten: „Fahr weg, bevor du die Weihnachtsgans verhörst.“ Als Kind warst du schon einmal hier. Damals hat dir der Goldstern so gut gefallen, dass du ihn nie vergessen hast."
-  ],
-  [
-    "Was du willst",
-    "Den Stern finden, bevor die Zeitung über dich schreibt. Ein gelöster Fall käme dir gerade sehr gelegen."
-  ]
-],
-      alibi: [
-  [
-    "17:40",
-    "Du kommst mit dem letzten Schlitten an und beziehst dein Zimmer im Gasthaus."
-  ],
-  [
-    "18:00",
-    "Du stehst am Fenster. Die Glocken läuten, der Stern hängt am Baum und leuchtet."
-  ],
-  [
-    "18:20",
-    "Du gehst spazieren und klopfst am Rathaus. Niemand öffnet. Das behältst du erst einmal für dich."
-  ],
-  [
-    "18:30",
-    "Du stehst vor der Kirche. Durch die offene Turmtür siehst du Veit am Glockenseil ziehen."
-  ],
-  [
-    "18:45",
-    "Du kaufst in der Bäckerei einen Zimtstern. Um 18:50 Uhr holt Berta vor deinen Augen ein Blech aus dem Ofen."
-  ],
-  [
-    "19:00",
-    "Du kommst auf den Dorfplatz. Der Stern ist weg, die Leute rufen durcheinander."
-  ]
-],
-      people: [
-  [
-    "Flocke",
-    "Hat dich schon am Schlitten fotografiert, bevor du ausgestiegen warst. Klug, schnell und viel zu neugierig. Du fürchtest, dass die Redaktion deinen Namen kennt."
-  ],
-  [
-    "Berta Krume",
-    "Ihr Zimtstern war der beste deines Lebens. Das macht dich misstrauisch gegen dich selbst."
-  ],
-  [
-    "Veit Glöckner",
-    "Brummt nur. Du magst Leute, die nur brummen."
-  ],
-  [
-    "Konrad Amtmann",
-    "Hat dir zur Begrüßung zu lange die Hand geschüttelt und dabei zweimal gesagt, dass hier nie etwas passiert."
-  ]
-],
-      secret: "In deinem letzten Fall hast du den Falschen verhaftet, einen harmlosen Chorleiter. Seitdem bist du nicht im Urlaub, sondern beurlaubt. Um 18:20 Uhr wolltest du den Bürgermeister bitten, das für sich zu behalten. Du hast dreimal kräftig geklopft, aber im Rathaus blieb alles still. Wenn du das erzählst, musst du auch sagen, was du dort wolltest.",
-      envelopes: [
-  [
-    [
-      "Lies das laut vor",
-      "„Tannenberg, Kriminalpolizei. Ich bin im Urlaub, also fast gar nicht hier. Um sechs stand ich am Fenster und sah den Stern noch leuchten. Danach ging ich spazieren: erst zur Kirche, dann in die Bäckerei, auf einen Zimtstern. Als ich um sieben auf den Platz kam, war der Stern weg. Interessant. Sehr interessant.“"
+  "tannenberg": {
+    "name": "Tannenberg",
+    "job": "Kriminalpolizei, eigentlich im Urlaub",
+    "look": "Mantel, Notizblock, kalte Pfeife",
+    "about": "Seit 22 Jahren bei der Kriminalpolizei. Drei Tage Tannengrund, ein Geschenk deiner Schwester: „Fahr weg, bevor du die Weihnachtsgans verhörst.“ Dein Koffer war kaum ausgepackt, da fehlte der Stern.",
+    "profile": [
+      [
+        "So bist du",
+        "Ruhig und trocken. Du siehst jeden Krümel, vergisst aber jeden Namen. Berta ist für dich „Frau Kuchen“."
+      ],
+      [
+        "Dein Spruch",
+        "„Interessant. Sehr interessant.“"
+      ],
+      [
+        "Dein Ziel",
+        "Ein gelöster Fall käme dir gerade sehr gelegen."
+      ]
     ],
-    [
-      "Das verschweigst du noch",
-      "Zwischen Fenster und Kirche warst du am Rathaus. Fragt dich jemand direkt danach, musst du ehrlich antworten."
+    "alibi": [
+      [
+        "17:40",
+        "Ankunft, Zimmer im Gasthaus bezogen"
+      ],
+      [
+        "18:00",
+        "Am Fenster. Die Glocken läuten, der Stern leuchtet"
+      ],
+      [
+        "18:20",
+        "Am Rathaus geklopft, niemand öffnet"
+      ],
+      [
+        "18:30",
+        "Vor der Kirche. Veit zieht am Glockenseil"
+      ],
+      [
+        "18:45",
+        "In der Bäckerei. Um 18:50 holt Berta ein Blech aus dem Ofen"
+      ],
+      [
+        "19:00",
+        "Auf dem Dorfplatz. Der Stern ist weg"
+      ]
     ],
-    [
-      "Frag Flocke",
-      "„Sie waren doch sicher als Erstes am Tatort. Wo genau waren Sie, als der Stern verschwand?“"
-    ]
-  ],
-  [
-    [
-      "Lies das laut vor",
-      "„Um halb sieben stand ich vor der Kirche. Veit hing am Glockenseil wie ein nasser Mantel. Und Frau Kuchen, also Krume, zog um zehn vor sieben ein Blech aus dem Ofen. Beide habe ich mit eigenen Augen gesehen.“"
+    "people": [
+      [
+        "Flocke",
+        "Hat dich fotografiert, bevor du aus dem Schlitten gestiegen warst."
+      ],
+      [
+        "Berta Krume",
+        "Der beste Zimtstern deines Lebens. Das macht dich misstrauisch."
+      ],
+      [
+        "Veit Glöckner",
+        "Brummt nur. Du magst das."
+      ],
+      [
+        "Konrad Amtmann",
+        "Hat dir sehr lange die Hand geschüttelt."
+      ]
     ],
-    [
-      "Jetzt darfst du auspacken",
-      "Erzähl, dass du um 18:20 Uhr am Rathaus geklopft hast und niemand geöffnet hat. Ob du auch den Grund verrätst, entscheidest du."
+    "secret": "In deinem letzten Fall hast du den Falschen verhaftet, einen harmlosen Chorleiter. Du bist nicht im Urlaub, sondern beurlaubt. Am Rathaus wolltest du den Bürgermeister bitten, das für sich zu behalten.",
+    "memories": [
+      "Als du am Rathaus geklopft hast, brannte oben Licht.",
+      "Vor der Bäckerei stand ein Schlitten mit leeren Mehlsäcken.",
+      "Veit trug beim Läuten keine Mütze, obwohl es im Turm eiskalt war.",
+      "Der Wirt hat sich beim Einschenken zweimal verzählt."
     ],
-    [
-      "Frag Flocke",
-      "„Die Zeitung weiß doch alles. Wie steht es eigentlich um das Geld in diesem Dorf?“"
-    ]
-  ],
-  [
-    [
-      "Lies das laut vor",
-      "„Fassen wir zusammen. Wer den Stern holte, brauchte eine Leiter, einen Grund und eine Stunde, in der ihn niemand sah. Gehen wir die drei der Reihe nach durch.“"
+    "envelopes": [
+      [
+        "Im Gasthaus hängt ein altes Foto: Bertas Großmutter hält den Goldstern im Arm. Berta sagt, er gehöre eigentlich ihrer Familie.",
+        "Auf dem Weg zur Kirche hast du etwas über den Schnee schleifen hören. Gesehen hast du niemanden.",
+        "Deine Taschenuhr geht seit der Anreise drei Minuten nach."
+      ],
+      [
+        "Veit hat im Gasthaus einmal laut gesagt, der Stern gehöre auf den Kirchturm und nicht auf einen Baum.",
+        "Bei der Begrüßung hat der Bürgermeister gefragt, was Gold in der Stadt gerade kostet. Alle haben gelacht.",
+        "Dein Zimmernachbar ist Vertreter für Knöpfe und schnarcht schon seit fünf Uhr."
+      ],
+      [
+        "Um sieben kam Veit mit Wachs am Ärmel aus der Kirche.",
+        "Der Bürgermeister kam erst gegen Viertel nach sieben auf den Platz und war außer Atem.",
+        "Berta hat dir für den Zimtstern zu viel Wechselgeld gegeben und es sehr eilig gehabt."
+      ]
     ],
-    [
-      "So gehst du vor",
-      "Nimm dir im Notizbuch jede verdächtige Person einzeln vor: Was behauptet sie? Welcher Beweis passt dazu, und welcher widerspricht?"
-    ],
-    [
-      "Frag Flocke",
-      "„Bevor wir abstimmen: Gibt es etwas, das Sie mir bisher nicht erzählt haben?“"
-    ]
-  ]
-],
-      solo: {
-        baeckerei: "Auf Bertas Schürze sind frische Brandflecken. Sie hat heute Abend also wirklich am Ofen gestanden.",
-        kirche: "Veits Hände sind rot und rau, wie nach langem Ziehen an einem Seil.",
-        rathaus: "Am Mantel des Bürgermeisters kleben Tannennadeln. Auf der Höhe der Schultern!"
-      },
-      group: {
-        baeckerei: "Die Anfangsbuchstaben auf der Backliste sind dicker nachgezogen als der Rest.",
-        kirche: "Keine Nummer auf der Tafel ist größer als 26.",
-        rathaus: "Auf dem Merkzettel stehen drei Dinge. Der Tresor hat drei Rädchen."
-      }
+    "solo": {
+      "baeckerei": [
+        "Auf Bertas Schürze sind frische Brandflecken.",
+        "Unter der Theke liegt ein Prospekt für einen sehr teuren neuen Ofen."
+      ],
+      "kirche": [
+        "Veits Hände sind rot und rau.",
+        "In der Sakristei steht ein leerer Sockel, genau groß genug für einen Stern."
+      ],
+      "rathaus": [
+        "Am Mantel des Bürgermeisters kleben Tannennadeln.",
+        "Sein Kamin ist aus, aber im Papierkorb liegt frische Asche."
+      ]
     },
-    flocke: {
-      name: "Flocke", job: "Redaktion der Tannengrunder Morgenpost", look: "Schal, Bleistift hinterm Ohr, Kamera",
-      about: "Du bist die ganze Redaktion der Tannengrunder Morgenpost: Text, Fotos, Kreuzworträtsel und Kaffee. Seit elf Jahren schreibst du über entlaufene Ziegen und den schönsten Balkon. Der verschwundene Stern ist die größte Geschichte deines Lebens. Und sie passiert ausgerechnet am Tag vor Redaktionsschluss.",
-      profile: [
-  [
-    "So bist du",
-    "Schnell, charmant, immer drei Fragen voraus. Du schreibst alles mit, auch die Speisekarte. Wenn jemand zögert, hältst du ihm den Bleistift wie ein Mikrofon hin."
-  ],
-  [
-    "Dein Spruch",
-    "„Darf ich das zitieren?“ Du wartest die Antwort nie ab."
-  ],
-  [
-    "Warum du hier bist",
-    "Du bist in Tannengrund geboren und kennst jede Tür und fast jeden Schlüssel. Du wolltest immer zur großen Zeitung in die Stadt. Dreimal hast du dich beworben, dreimal kam ein freundlicher Brief zurück."
-  ],
-  [
-    "Was du willst",
-    "Die Titelseite. Am liebsten mit einem Foto vom Dieb und deinem Namen darunter."
-  ]
-],
-      alibi: [
-  [
-    "17:55",
-    "Du baust auf dem Dorfplatz deine Kamera auf."
-  ],
-  [
-    "18:00",
-    "Zum Glockenläuten fotografierst du den Stern. Auf dem Bild hängt er noch."
-  ],
-  [
-    "18:10",
-    "Du wärmst dich in der Bäckerei auf. Berta öffnet gerade den Ofen, dir beschlägt die Brille."
-  ],
-  [
-    "18:25",
-    "Du gehst in die Redaktion und tippst. Was du tippst, behältst du erst einmal für dich."
-  ],
-  [
-    "18:55",
-    "Du gehst zurück zum Platz. Im Schnee siehst du zwei lange, gerade Rillen, die vom Baum wegführen."
-  ],
-  [
-    "19:00",
-    "Du blickst nach oben: kein Stern. Du rufst als Erstes um Hilfe."
-  ]
-],
-      people: [
-  [
-    "Tannenberg",
-    "Der Name kommt dir bekannt vor. Irgendwo in deinem Archiv liegt ein Artikel über einen verhafteten Chorleiter. Du bist nur noch nicht sicher, ob das zusammengehört."
-  ],
-  [
-    "Berta Krume",
-    "Deine beste Quelle. Für ein Lob über ihren Stollen erzählt sie dir alles."
-  ],
-  [
-    "Veit Glöckner",
-    "Hat dir zuletzt ein Interview in vier Wörtern gegeben: „Nein. Nein. Glocken. Nein.“"
-  ],
-  [
-    "Konrad Amtmann",
-    "Ruft jede Woche an, damit sein Foto größer gedruckt wird. Seit einem Monat ruft er nicht mehr an. Das ist neu."
-  ]
-],
-      secret: "Um 18:30 Uhr hast du in der Redaktion die Schlagzeile „Goldstern gestohlen!“ getippt, eine halbe Stunde bevor du den Diebstahl entdeckt hast. Es war ein erfundener Artikel, eine Probe für deine vierte Bewerbung in der Stadt. Das Blatt steckt noch in deiner Manteltasche. Wenn das jemand sieht, hält man dich für den Dieb.",
-      envelopes: [
-  [
-    [
-      "Lies das laut vor",
-      "„Flocke, Morgenpost, guten Abend! Um sechs habe ich den Stern noch fotografiert, gestochen scharf. Dann war ich kurz bei Berta zum Aufwärmen und danach in der Redaktion, arbeiten. Um sieben kam ich zurück, schaute nach oben und sah: nichts. Darf ich das zitieren? Ich zitiere mich einfach selbst.“"
-    ],
-    [
-      "Das verschweigst du noch",
-      "Was du in der Redaktion getippt hast. Fragt dich jemand direkt danach, musst du ehrlich antworten."
-    ],
-    [
-      "Frag Tannenberg",
-      "„Ein Kriminalbeamter macht Urlaub, und eine Stunde später fehlt unser Stern. Woran haben Sie denn zuletzt gearbeitet?“"
-    ]
-  ],
-  [
-    [
-      "Lies das laut vor",
-      "„Man hört ja so einiges. Die Dorfkasse soll leer sein, seit im Herbst das neue Schützenfest-Zelt weggeflogen ist. Und im Rathaus gibt es seit einem Monat keinen Kaffee mehr für Besucher.“"
-    ],
-    [
-      "Jetzt darfst du auspacken",
-      "Erzähl von den zwei langen Rillen im Schnee, die du um 18:55 Uhr am Baum gesehen hast. Sie waren gerade und gleich weit auseinander, als hätte jemand etwas gezogen."
-    ],
-    [
-      "Frag Tannenberg",
-      "„Sie waren doch spazieren. An welchen Türen sind Sie dabei vorbeigekommen?“"
-    ]
-  ],
-  [
-    [
-      "Lies das laut vor",
-      "„Zwei Rillen im Schnee, immer im gleichen Abstand. Ein Schlitten? Dafür waren sie zu schmal. Ich glaube, da hat jemand eine Leiter gezogen. Und wer eine Leiter hat, der hat auch eine Erklärung.“"
-    ],
-    [
-      "Letzte Gelegenheit",
-      "Leg die Schlagzeile aus deiner Manteltasche auf den Tisch und erkläre sie. Oder schweig und hoffe, dass niemand fragt."
-    ],
-    [
-      "Frag Tannenberg",
-      "„Wen würden Sie verhaften? Und sind Sie sich diesmal sicher?“"
-    ]
-  ]
-],
-      solo: {
-        baeckerei: "Berta flüstert dir zu: Der Bürgermeister hat seine Rechnung seit drei Monaten nicht bezahlt.",
-        kirche: "Im Kerzenwachs am Boden sind Abdrücke der Leiter. Sie wurde heute bewegt.",
-        rathaus: "Im Sitzungszimmer steht nur ein Stuhl, und die Kaffeekanne ist unbenutzt. Eine merkwürdige Sitzung."
-      },
-      group: {
-        baeckerei: "Berta sagt: Lies die Liste mal von oben nach unten, nicht von links nach rechts.",
-        kirche: "Das Alphabet hat 26 Buchstaben. Fällt dir nur so ein.",
-        rathaus: "In der Krippe auf dem Schrank stehen genau drei Könige."
-      }
+    "group": {
+      "baeckerei": [
+        "Die Backliste ist nicht nach dem Alphabet sortiert. Alle anderen Listen hier schon.",
+        "Eine Uhr an der Wand steht auf zwanzig nach drei."
+      ],
+      "kirche": [
+        "Keine Nummer auf der Tafel ist größer als 26.",
+        "Im Gesangbuch fehlt eine Seite."
+      ],
+      "rathaus": [
+        "Der Tresor hat drei Rädchen, und der Merkzettel hat drei Zeilen.",
+        "An der Wand hängt eine Medaille für das schönste Rathaus von 1919."
+      ]
     }
   },
+  "flocke": {
+    "name": "Flocke",
+    "job": "Redaktion der Tannengrunder Morgenpost",
+    "look": "Schal, Bleistift hinterm Ohr, Kamera",
+    "about": "Du bist die ganze Redaktion: Text, Fotos, Kreuzworträtsel und Kaffee. Seit elf Jahren schreibst du über entlaufene Ziegen. Der Stern ist die größte Geschichte deines Lebens.",
+    "profile": [
+      [
+        "So bist du",
+        "Schnell, charmant, immer drei Fragen voraus. Du schreibst alles mit, auch die Speisekarte."
+      ],
+      [
+        "Dein Spruch",
+        "„Darf ich das zitieren?“"
+      ],
+      [
+        "Dein Ziel",
+        "Die Titelseite. Und dann endlich eine Stelle in der Stadt."
+      ]
+    ],
+    "alibi": [
+      [
+        "17:55",
+        "Kamera auf dem Dorfplatz aufgebaut"
+      ],
+      [
+        "18:00",
+        "Glockenläuten. Du fotografierst den Stern"
+      ],
+      [
+        "18:10",
+        "Aufwärmen in der Bäckerei. Berta öffnet gerade den Ofen"
+      ],
+      [
+        "18:25",
+        "In der Redaktion, an der Schreibmaschine"
+      ],
+      [
+        "18:55",
+        "Zurück zum Platz. Im Schnee sind lange, gerade Rillen"
+      ],
+      [
+        "19:00",
+        "Der Stern ist weg. Du rufst um Hilfe"
+      ]
+    ],
+    "people": [
+      [
+        "Tannenberg",
+        "Der Name kommt dir bekannt vor. Irgendetwas mit einem Chorleiter?"
+      ],
+      [
+        "Berta Krume",
+        "Für ein Lob über ihren Stollen erzählt sie alles."
+      ],
+      [
+        "Veit Glöckner",
+        "Sein letztes Interview: „Nein. Nein. Glocken. Nein.“"
+      ],
+      [
+        "Konrad Amtmann",
+        "Rief früher jede Woche an, damit sein Foto größer wird. Seit einem Monat nicht mehr."
+      ]
+    ],
+    "secret": "Um 18:30 Uhr hast du die Schlagzeile „Goldstern gestohlen!“ getippt, eine halbe Stunde vor der Entdeckung. Es war eine erfundene Probe für deine Bewerbung in der Stadt. Das Blatt steckt noch in deiner Manteltasche.",
+    "memories": [
+      "Auf deinem Foto von 18:00 Uhr steht hinter dem Baum eine Gestalt mit Hut. Hüte tragen hier Veit, der Wirt und der Bürgermeister.",
+      "Am Nachmittag sind Kinder mit Schlitten über den Dorfplatz gefahren.",
+      "Bertas Kater hat sich den ganzen Abend nicht blicken lassen.",
+      "Der Stern wiegt etwa vier Kilo und passt unter einen weiten Mantel."
+    ],
+    "envelopes": [
+      [
+        "Berta hat einen neuen Ofen bestellt. Auf Raten.",
+        "Die Dorfkasse soll leer sein. Das sagt allerdings dieselbe Frau, die im Sommer einen Yeti gesehen hat.",
+        "Veit streitet seit Wochen mit einem Händler über neue Kerzenhalter."
+      ],
+      [
+        "Ein Bekannter schreibt: Im Pfandhaus Silberthal hat diese Woche jemand aus Tannengrund vorgesprochen. Wer, weiß er nicht.",
+        "Das Festzelt, das im Herbst weggeflogen ist, war nicht versichert.",
+        "Veit trägt seit gestern einen neuen Mantel. Geschenkt, sagt er."
+      ],
+      [
+        "Als du um Hilfe gerufen hast, war Berta als Erste da, mit Mehl an den Händen.",
+        "Auf der Rathaustreppe lag um sieben frisch hereingetretener Schnee. Heute war kein Besuchstag.",
+        "Jemand hat deinen Bleistift angeknabbert. Vermutlich du."
+      ]
+    ],
+    "solo": {
+      "baeckerei": [
+        "Berta schimpft: Das Rathaus hat 200 Lebkuchen nie bezahlt.",
+        "An der Hintertür hängt ein nasser Wintermantel."
+      ],
+      "kirche": [
+        "Im Kerzenwachs am Boden ist der Abdruck eines Leiterfußes.",
+        "Veit versteckt eine Flasche Glühwein hinter der Orgel."
+      ],
+      "rathaus": [
+        "Im Sitzungszimmer steht nur ein einziger Stuhl.",
+        "Auf dem Schrank liegt ein Bauplan für ein neues Festzelt."
+      ]
+    },
+    "group": {
+      "baeckerei": [
+        "Berta sagt, die Backliste habe heute jemand neu geschrieben. Die Reihenfolge sei Unsinn.",
+        "Es fehlen drei Lebkuchenherzen."
+      ],
+      "kirche": [
+        "Veit sagt, das Gesangbuch habe über 400 Lieder. Auf der Tafel stehen nur kleine Nummern.",
+        "Eine Kerze ist frisch ausgeblasen."
+      ],
+      "rathaus": [
+        "In der Krippe auf dem Schrank stehen drei Könige, aber kein Ochse.",
+        "Am Adventskranz im Flur brennt keine einzige Kerze."
+      ]
+    }
+  }
+},
   suspects: [
   {
     "id": "berta",
     "place": "baeckerei",
     "name": "Berta Krume",
     "job": "Bäckerin",
-    "about": "58 Jahre, führt die Backstube in dritter Generation. Herzlich, laut, und nach dem Rathausfest immer noch wütend: Der Bürgermeister hat 200 Lebkuchen bestellt und nie bezahlt.",
+    "about": "58 Jahre, führt die Backstube in dritter Generation. Herzlich, laut und stolz auf ihre Familie.",
     "claim": "„Zwischen sechs und sieben? Da stand ich am Ofen, ohne Hilfe, wie jeden Abend. Zwei Kunden kamen kurz vorbei. Stollen verbrennt, wenn man nur zehn Minuten nicht hinsieht. Den Stern habe ich zuletzt am Nachmittag gesehen.“"
   },
   {
@@ -277,7 +268,7 @@ window.CASE = {
     "place": "kirche",
     "name": "Veit Glöckner",
     "job": "Küster",
-    "about": "64 Jahre, hütet Kirche, Glocken und die einzige lange Leiter im Dorf. Hat sich im Advent laut beschwert, dass alle den goldenen Stern bewundern und niemand seine Kirche.",
+    "about": "64 Jahre, hütet Kirche, Glocken und die einzige lange Leiter im Dorf. Ärgert sich, dass alle den Stern bewundern und niemand seine Kirche.",
     "claim": "„Ich war im Turm. Glocken läuten. Mehr sage ich nicht. Die Leiter? Die steht hinten, wo sie immer steht. Meistens.“"
   },
   {
@@ -285,7 +276,7 @@ window.CASE = {
     "place": "rathaus",
     "name": "Konrad Amtmann",
     "job": "Bürgermeister",
-    "about": "51 Jahre, seit neun Jahren im Amt. Liebt Reden, Schulterklopfen und sein eigenes Porträt. Im Frühjahr will er wiedergewählt werden, und zwar mit einem neuen Festzelt.",
+    "about": "51 Jahre, seit neun Jahren im Amt. Liebt Reden, Schulterklopfen und sein eigenes Porträt. Im Frühjahr ist Wahl.",
     "claim": "„Ich saß von sechs bis sieben in einer wichtigen Sitzung, hier in diesem Zimmer. Ich habe das Rathaus nicht verlassen und nichts gehört. Tragisch, das mit dem Stern. Wirklich tragisch.“"
   }
 ],
@@ -309,22 +300,22 @@ window.CASE = {
       ],
       puzzle: { task: "Die Liednummern sind eine Botschaft. Was müsst ihr untersuchen?", format: "Ein Wort", answers: ["LEITER"], needs: { "Liedertafel": ["public"] },
         hints: ["Vielleicht sind es gar keine Lieder. Zahlen können auch für etwas anderes stehen.", "A ist 1, B ist 2, C ist 3. Übersetzt jede Zahl in einen Buchstaben."], solution: "LEITER. Jede Zahl steht für einen Buchstaben im Alphabet: 12 = L, 5 = E, 9 = I, 20 = T, 5 = E, 18 = R." },
-      evidence: { title: "Leihheft und Läuteplan", text: "Leiter: ausgeliehen 17:50 Uhr an das Rathaus, zurück 19:10 Uhr. Glocken: Veit läutete um 18:00, 18:15, 18:30, 18:45 und 19:00 Uhr." }
+      evidence: { title: "Leihheft und Läuteplan", text: "Leiter, gestern: Gasthaus, 9:00 bis 11:30 Uhr. Heute: Bäckerei, 15:20 bis 16:05 Uhr. Rathaus, 17:50 bis 19:10 Uhr. Von Hand geläutet: 18:00, 18:15, 18:30, 18:45 und 19:00 Uhr." }
     },
     rathaus: {
       name: "Rathaus", objects: [
         { id: "tresor", name: "Tresor", kind: "safe", puzzle: true, lines: ["Heilige Könige", "Kerzen am Adventskranz", "Rentiere am Schlitten, ohne Rudolph"] },
         { id: "bild", name: "Porträt", kind: "portrait", text: "Konrad Amtmann in Öl. Er hat es selbst in Auftrag gegeben." },
-        { id: "tisch", name: "Schreibtisch", kind: "desk", text: "Im Kalender steht für 18 bis 19 Uhr: Sitzung. Teilnehmer: ich." }
+        { id: "tisch", name: "Schreibtisch", kind: "desk", text: "Im Kalender steht für 18 bis 19 Uhr: Sitzung. Teilnehmer: ich. Daneben liegt eine offene Rechnung über 200 Lebkuchen." }
       ],
       puzzle: { task: "Am Tresor klebt ein Merkzettel mit drei Zeilen. Wie lautet die Kombination?", format: "Drei Ziffern", answers: ["348"], needs: { "Merkzettel": ["public"] },
         hints: ["Jede Zeile auf dem Zettel lässt sich zählen.", "Es sind 3 Könige und 4 Kerzen. Für die letzte Ziffer zählt ihr Dasher, Dancer und ihre Kollegen, aber nicht die rote Nase."], solution: "3 4 8. Drei Könige, vier Adventskerzen, acht Rentiere ohne Rudolph." },
-      evidence: { title: "Pfandschein", text: "Pfandhaus Silberthal, datiert auf morgen: „Ein Stern, Gold, zugesagt von K. Amtmann. Auszahlung an die Dorfkasse.“" }
+      evidence: { title: "Pfandschein", text: "Pfandhaus Silberthal: „Ein Gegenstand, Gold, etwa vier Kilo. Übergabe morgen. Auszahlung an die Gemeinde Tannengrund.“ Keine Unterschrift." }
     }
   },
   courses: [
-    { name: "Vorspeise", serve: "Jetzt die Vorspeise auftragen", minutes: 5, talk: ["Öffnet euren Umschlag und lest eure Vorstellung laut vor.", "Vergleicht, wo ihr zwischen 18 und 19 Uhr wart. Es steht unter „Rolle“.", "Lest im Notizbuch, was die drei Verdächtigen aussagen. Wem glaubt ihr nicht?"] },
-    { name: "Hauptgang", serve: "Jetzt den Hauptgang auftragen", minutes: 5, talk: ["Lest euren neuen Umschlag vor und stellt die Frage darin.", "Wen hat jemand von euch zwischen 18 und 19 Uhr gesehen?", "Was habt ihr allein entdeckt, und passt es zu den Aussagen?"], after: 1 },
-    { name: "Dessert", serve: "Jetzt das Dessert auftragen", minutes: 5, talk: ["Wer hatte einen Grund?", "Wer kam an die Leiter?", "Welche Aussage passt nicht zu den Beweisen?"], after: 3 }
+    { name: "Vorspeise", serve: "Jetzt die Vorspeise auftragen", minutes: 5, talk: ["Stellt euch einander vor.", "Wie viel ihr preisgebt, entscheidet ihr."] },
+    { name: "Hauptgang", serve: "Jetzt den Hauptgang auftragen", minutes: 5, talk: ["Tauscht euch aus.", "Nicht alles, was ihr wisst, bringt euch weiter."], after: 1 },
+    { name: "Dessert", serve: "Jetzt das Dessert auftragen", minutes: 5, talk: ["Was war wichtig, was nur Ablenkung?", "Gleich wird abgestimmt."], after: 3 }
   ]
 };
