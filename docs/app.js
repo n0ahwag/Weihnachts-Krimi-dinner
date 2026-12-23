@@ -158,7 +158,7 @@ app.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") 
 app.addEventListener("submit", e => {
   e.preventDefault(); const f = e.target.dataset.form;
   if (f === "code") startPhone($("#code").value);
-  if (f === "real") { const p = $("#pass").value, o = store.get("krimi-host"); VAULT.load(p).then(c => { store.set("krimi-pass", p); C = c; startHost(o && o.fall === c.id && Date.now() - o.at < 432e5 && o.s.phase !== "lobby" && o.s.phase !== "reveal" ? o.s : null); }).catch(() => home("Das Passwort stimmt nicht.")); }
+  if (f === "real") { const p = $("#pass").value, o = store.get("krimi-host"); VAULT.load(p).then(c => { store.set("krimi-pass", p); C = c; startHost(o && o.fall === c.id && Date.now() - o.at < 432e5 && o.s.phase !== "lobby" && o.s.phase !== "reveal" ? o.s : null); }).catch(e => home(e.name === "OperationError" ? "Das Passwort stimmt nicht." : "Der Fall konnte nicht geladen werden. Prüft das Internet und versucht es noch einmal.")); }
   if (f === "join" && ui.role) link.send({ t: "join", role: ui.role, name: $("#name").value });
   if (f === "answer") { const v = $("#ans").value; $("#ans").value = ""; act({ type: "answer", text: v }); }
 });
