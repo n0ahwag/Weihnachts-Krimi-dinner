@@ -30,4 +30,9 @@ s.players.t1.online = false; a.strictEqual(E.join(s, C, "t9", "tannenberg", "A")
 p("t9", { type: "accuse", id: "konrad" }); p("t2", { type: "accuse", id: "veit" });
 a.ok(!JSON.stringify(E.view(s, C, "t2")).includes("culprit"));
 h({ type: "next" }); a.strictEqual(E.view(s, C, "t2").result.culprit, "konrad");
+require("../docs/cases/probe.js"); const Q = PROBE, R = require("./probe-raetsel.js"); // Probespiel
+a.deepStrictEqual(E.audit(Q), []);
+a.strictEqual(R.lonely(R.cookies()), Q.places.baeckerei.puzzle.answers[0]);
+a.deepStrictEqual(R.scales(true).map(String), Q.places.postamt.puzzle.answers); a.ok(R.scales(false).length > 1);
+{ const g = R.picture(Q.places.gasthaus.puzzle.answers[0]), c = R.clues(g), r = R.lineSolve(c.R, c.K); a.ok(r.done); a.deepStrictEqual(r.g, g); }
 console.log("Alles in Ordnung: Spielablauf, Geheimhaltung und Rätsel geprüft.");

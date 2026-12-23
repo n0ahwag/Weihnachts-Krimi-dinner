@@ -27,7 +27,7 @@ function home(msg) {
   <form data-form="code"><label for="code">Rundencode vom Hauptbildschirm</label><div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" required><button>Mitspielen</button></div></form>
   ${msg ? `<p class="bad" role="alert">${esc(msg)}</p>` : ""}
   <h2>Hauptbildschirm starten</h2><form data-form="real"><label for="pass">Heiligabend: Passwort für den echten Fall</label><div class="row"><input id="pass" autocomplete="off" autocapitalize="none" required><button>Öffnen</button></div></form>
-  <div class="or"><button class="ghost" data-act="host">Übungsfall als Hauptbildschirm</button>${fresh ? `<button class="ghost" data-act="resume">Runde ${esc(old.s.code)} fortsetzen</button>` : ""}</div></section>`);
+  <div class="or"><button data-act="probe">Probespiel mit Papierrätseln (3 Rollen)</button><a href="probespiel.pdf" target="_blank" rel="noopener">Druckbogen zum Probespiel, ohne Lösungen</a><button class="ghost" data-act="host">Kurzer Techniktest (2 Rollen)</button>${fresh ? `<button class="ghost" data-act="resume">Runde ${esc(old.s.code)} fortsetzen</button>` : ""}</div></section>`);
 }
 
 /* ---------- Hauptbildschirm ---------- */
@@ -62,7 +62,7 @@ function speak(again) {
   const parts = V.say.text.match(/[^.!?:]+[.!?:]+/g).map(x => x.trim()), sum = V.say.text.length; let n = 0;
   subs = parts.map(p => { const o = { from: n / sum, text: p }; n += p.length + 1; return o; });
   window.speechSynthesis?.cancel(); caption(0); const turn = said;
-  (C.id === "test" ? Promise.resolve(`media/voice/${V.say.id}.mp3`) : clip(V.say.id)).then(src => { if (turn !== said || !V.say) return; voice.src = src; return voice.play(); }).then(() => ui.mute = false).catch(e => { if (e.name === "NotAllowedError") { ui.mute = true; drawHost(); } });
+  (C.id === "test" || C.id === "probe" ? Promise.resolve(`media/voice/${C.id === "probe" ? "probe/" : ""}${V.say.id}.mp3`) : clip(V.say.id)).then(src => { if (turn !== said || !V.say) return; voice.src = src; return voice.play(); }).then(() => ui.mute = false).catch(e => { if (e.name === "NotAllowedError") { ui.mute = true; drawHost(); } });
 }
 voice.onerror = () => { if (!V?.say || !window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(V.say.text); u.lang = "de-DE"; u.rate = .92; u.pitch = .8; u.onstart = () => talk(true); u.onend = () => talk(false); u.onboundary = e => caption(e.charIndex / V.say.text.length); speechSynthesis.speak(u); };
 const clips = {}, clip = id => clips[id] ||= C.voice[id] ? VAULT.audio(C.voice[id]) : Promise.resolve("fehlt.mp3");
@@ -77,7 +77,7 @@ const people = () => `<ul class="people">${V.roles.map(r => `<li class="${r.onli
 const lines = o => o.lines ? `<ol class="lines ${o.kind}">${o.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ol>` : `<p>${esc(o.text)}</p>`;
 const marks = () => { const m = store.get("krimi-marks"); return m && m.code === V.code ? m.on : {}; };
 const facts = l => l.map(x => { const k = marks()[x] || 0; return `<button class="note fact m${k}" data-act="mark" data-id="${esc(x)}"><span>${esc(x)}</span><small>${["Nicht bewertet", "Wichtig", "Unwichtig"][k]}</small></button>`; }).join("");
-const paper = () => V.paper && !V.puzzle.solved ? `<div class="paper"><b>${esc(V.paper.env)}</b><p>Öffnet jetzt <strong>Umschlag ${esc(V.paper.env)}</strong>.${V.paper.hide ? `<br>Holt außerdem <strong>${esc(V.paper.hide)}</strong>.` : ""}</p></div>` : "";
+const paper = () => V.paper && !V.puzzle.solved ? `<div class="paper"><b>${esc(V.paper.env)}</b><p>${V.paper.sheet ? "Nehmt" : "Öffnet"} jetzt <strong>${V.paper.sheet ? "Blatt" : "Umschlag"} ${esc(V.paper.env)}</strong>.${V.paper.hide ? `<br>Holt außerdem <strong>${esc(V.paper.hide)}</strong>.` : ""}</p></div>` : "";
 const claim = () => { const s = V.suspects.find(s => s.place === V.place); return s ? `<p class="claim"><b>${esc(s.name)} sagt:</b> ${esc(s.claim)}</p>` : ""; };
 const next = (t, off) => `<button class="go" data-act="next" ${off ? "disabled" : ""}>${t}</button>`;
 const film = n => media[n] ? `<video id="film" src="${media[n]}" muted playsinline autoplay></video>` : null;
@@ -141,7 +141,7 @@ function drawPhone() {
 /* ---------- Bedienung ---------- */
 const redraw = () => mode === "host" ? drawHost() : V && drawPhone();
 const DO = {
-  host: () => startHost(), resume: async () => { const o = store.get("krimi-host"); if (o.fall && o.fall !== "test") try { C = await VAULT.load(store.get("krimi-pass")); } catch { return home("Bitte gib das Passwort noch einmal ein."); } startHost(o.s); }, fresh: () => { store.set("krimi-host", null); location.href = location.pathname + (params.get("broker") ? "?broker=" + params.get("broker") : ""); },
+  host: () => { C = window.CASE; startHost(); }, probe: () => { C = window.PROBE; startHost(); }, resume: async () => { const o = store.get("krimi-host"); if (o.fall === "probe") C = window.PROBE; else if (o.fall && o.fall !== "test") try { C = await VAULT.load(store.get("krimi-pass")); } catch { return home("Bitte gib das Passwort noch einmal ein."); } startHost(o.s); }, fresh: () => { store.set("krimi-host", null); location.href = location.pathname + (params.get("broker") ? "?broker=" + params.get("broker") : ""); },
   home: () => { link.stop(); net(""); home(); },
   next: () => { ui.ask = null; act({ type: "next" }); }, visit: id => { ui.ask = null; act({ type: "visit", place: id }); },
   open: id => act({ type: "open", id }), close: () => act({ type: "open", id: null }),

@@ -64,3 +64,4 @@ fieldset{border:0;padding:0;margin:18px 0}.role{display:block;width:100%;text-al
 .from{color:var(--gold);font-weight:700;margin:12px 0 6px}.letter{padding:14px 12px 4px}.letter .fact.m0{background:#fff}
 .paper{display:flex;align-items:center;gap:1em;background:var(--red);color:#fff;border-radius:6px;padding:.7em 1em;margin-bottom:1em}.paper>b{font:600 3.4em/1 Grenze}.paper p{margin:0}
 .host .court .faces{gap:2%}.homebox h2{margin-top:1.2em}
+.or a{justify-self:center;padding:8px;color:inherit}

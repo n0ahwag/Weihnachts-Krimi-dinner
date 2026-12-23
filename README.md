@@ -1,7 +1,7 @@
 # Weihnachts-Krimidinner
 
 Website zum Krimidinner: ein Hauptbildschirm mit Erzähler und Dorfkarte, dazu ein Handy pro Person.
-Enthalten sind ein kurzer Übungsfall und der echte Fall. Der echte Fall ist verschlüsselt und öffnet sich nur mit Passwort.
+Enthalten sind ein kurzer Techniktest, ein Probespiel mit Papierrätseln (`docs/probespiel.pdf`, erzeugt mit `node tools/probe-druck.js`) und der echte Fall. Der echte Fall ist verschlüsselt und öffnet sich nur mit Passwort.
 
 ## GitHub Pages einschalten
 Settings → Pages → Source „Deploy from a branch“ → Branch wählen, Ordner `/docs` → Save.
