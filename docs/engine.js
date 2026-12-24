@@ -99,7 +99,7 @@
     const host = who === "host", me = s.players[who], placeNames = {};
     for (const [k, p] of Object.entries(C.places)) placeNames[k] = p.name;
     const o = {
-      code: s.code, title: C.title, subtitle: C.subtitle, question: C.question, phase: s.phase, since: s.since, chapter: s.chapter, places: placeNames, visited: s.visited, place: s.place,
+      code: s.code, title: C.title, guided: !!C.guided, subtitle: C.subtitle, question: C.question, phase: s.phase, since: s.since, chapter: s.chapter, places: placeNames, visited: s.visited, place: s.place,
       roles: Object.entries(C.roles).map(([id, r]) => { const p = Object.values(s.players).find(p => p.role === id); return { id, name: r.name, job: r.job, look: r.look, player: p ? p.name : null, online: !!(p && p.online) }; }),
       voted: Object.keys(s.phase === "accuse" ? s.accuse : s.votes).filter(t => s.players[t]).map(t => s.players[t].name),
       votes: count(s.votes), suspects: suspects(C), layout: C.layout, locked: Object.keys(C.places).filter(p => locked(s, C, p)), board: s.visited.map(p => Object.assign({ place: p }, C.places[p].evidence))
@@ -112,10 +112,11 @@
       o.puzzle = { task: P.puzzle.task, format: P.puzzle.format, solved: z.solved, tries: z.tries, last: z.last, level: z.hints, hints: P.puzzle.hints.slice(0, z.hints), solution: z.solved ? P.puzzle.solution : null };
     }
     if (s.phase === "reveal") o.result = { culprit: C.culprit, votes: Object.entries(s.accuse).filter(([t]) => s.players[t]).map(([t, v]) => ({ name: s.players[t].name, id: v })) };
+    if (host && C.guided && s.phase === "place") { const x = Object.values(C.roles)[0].obs[s.visited.length + C.obsStart - 1]; o.obsRound = x ? x.g ? "geheim" : "offen" : null; }
     if (host) o.say = s.say && { id: s.say, n: s.sayN, text: C.narration[s.say] };
     if (me) {
       const r = C.roles[me.role];
-      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: !C.simple && s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] || [r.twist] : null, vertraulich: s.phase === "course" && !r.envelopes[s.course], opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] || [], twist: r.envelopes[i] ? null : r.twist })) };
+      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, obs: C.guided ? r.obs.slice(0, s.visited.length + (s.phase === "lobby" || s.phase === "intro" ? 0 : C.obsStart)) : null, obsNew: s.phase === "place" ? s.visited.length + C.obsStart : null, secret: r.secret, notes: me.notes, soloLeft: !C.simple && s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] || [r.twist] : null, vertraulich: s.phase === "course" && !r.envelopes[s.course], opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] || [], twist: r.envelopes[i] ? null : r.twist })) };
     }
     return o;
   }

@@ -95,3 +95,14 @@ window.PROBE = {
   C.tips = ["Es geschah zwischen 17:05 und 17:35 Uhr. Knödel war die ganze Zeit in der Bäckerei.", "Für Hin- und Rückweg braucht Siegel 12 Minuten. Zwischen zwei Telegrammen lagen nie mehr als 9."];
   C.courses[1].talk = ["Ab jetzt darf eine Person lügen.", "Verboten ist nur eine Frage: „Warst du es?“"]; C.courses[2].talk = ["Geht gemeinsam die drei Schritte durch.", "Gleich wird abgestimmt."];
 }
+// Geführte Fassung: eine Beobachtung zu Beginn und eine nach jedem Rätsel
+{ const C = window.PROBE, R = C.roles, o = (t, n, g) => ({ t, n, g: !!g }); C.guided = true; C.obsStart = 1;
+  const S = (k, say, obs) => { R[k].memories = []; R[k].envelopes = [[], null, [say]]; R[k].obs = obs; };
+  R.rodel.alibi[3] = ["Danach", "Kufen gewachst"];
+  S("knoedel", "Frag Siegel: „Wozu brauchtest du die alte Zeitung?“", [o("Siegel hat heute Mittag nach der alten Zeitung gefragt.", "Motive: Siegel"), o("Meine berühmten Knödel kaufe ich fertig in der Stadt. Resi wollte deshalb mit mir reden.", "", 1), o("Auf dem Rückweg von der Bäckerei sah ich um 17:35 Uhr Rauch über dem Gasthaus.", "Karte: Weg von der Bäckerei zum Gasthaus"), o("Um 17:50 Uhr war es in der Stube schon richtig warm.", "Karte: Gasthaus, 17:50")]);
+  S("rodel", "Lenk ab. Frag Siegel: „Wer wusste eigentlich schon vorher vom Gewinn?“", [o("Um 17:00 Uhr kam der letzte Schlitten zurück. Danach war außer mir niemand mehr am Schuppen.", "Zeitplan: Rodel, 17:00, Schuppen"), o("Nach fünf war ich kurz in der Stube. Meine Handschuhe waren gefroren, also habe ich den Ofen angezündet.", "", 1), o("Siegel wusste heute sehr schnell, wie hoch der Gewinn ist.", "Motive: Siegel"), o("Du darfst jetzt lügen. Sag zum Beispiel: „Ich war bis 17:40 Uhr im Schuppen.“", "Zeitplan: Rodel")]);
+  S("siegel", "Frag Rodel: „Warum war um 17:15 Uhr im Schuppen kein Licht?“", [o("Knödel und Resi haben sich heute Morgen laut gestritten.", "Motive: Knödel"), o("Ich habe Resis Brief von der Lotterie heimlich geöffnet und wusste vom Gewinn.", "", 1), o("Vom Postamt aus sehe ich den Schuppen von Rodel. Um 17:15 Uhr brannte dort kein Licht.", "Karte: Schuppen, 17:15"), o("Als ich um 17:42 Uhr im Gasthaus ankam, roch es nach Rauch.", "Zeitplan: Siegel, 17:40, Gasthaus")]);
+  C.courses[0].talk = ["Sagt reihum, wo ihr zwischen 17:00 und 18:00 Uhr wart.", "Tragt es in den Zeitplan ein."];
+  C.courses[1].talk = ["Ab jetzt darf eine Person lügen.", "Fragt alle noch einmal: Wo wart ihr nach fünf Uhr?", "Passt das noch zum Zeitplan? Verboten ist nur: „Warst du es?“"];
+  C.courses[2].talk = ["Stellt eure letzte Frage.", "Geht dann gemeinsam die drei Schritte durch."];
+}
