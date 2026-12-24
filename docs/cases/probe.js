@@ -112,3 +112,4 @@ window.PROBE = {
   C.steps = ["Wann brannte das Feuer schon? Der Beweis nennt nur den Anfang. Das Ende hat jemand von euch beobachtet.", "Wer konnte in dieser Zeit nicht im Gasthaus sein? Prüft die Alibis und Fußwege. Streicht diese Personen.", "Stimmt, was die übrige Person erzählt? Vergleicht es mit euren Beobachtungen und den Spuren am Ofen."];
   C.tips[0] = "Knödel sah um 17:35 Uhr Rauch über dem Gasthaus. Es geschah also zwischen 17:05 und 17:35 Uhr. Wer war da nachweislich woanders?";
 }
+{ const P = window.PROBE.places; P.baeckerei.evidence.gain = "Knödel hat ein Alibi bis 17:33 Uhr. Und ihr wisst, wer grüne Streichhölzer besitzt."; P.postamt.evidence.gain = "Ihr könnt ausrechnen, ob Siegel zwischendurch im Gasthaus gewesen sein kann."; P.gasthaus.evidence.gain = "Ihr kennt den Anfang der Tatzeit und habt zwei Spuren."; }
