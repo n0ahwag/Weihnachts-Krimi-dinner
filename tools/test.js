@@ -36,3 +36,9 @@ a.strictEqual(R.lonely(R.cookies()), Q.places.baeckerei.puzzle.answers[0]);
 a.deepStrictEqual(R.scales(true).map(String), Q.places.postamt.puzzle.answers); a.ok(R.scales(false).length > 1);
 { const g = R.picture(Q.places.gasthaus.puzzle.answers[0]), c = R.clues(g), r = R.lineSolve(c.R, c.K); a.ok(r.done); a.deepStrictEqual(r.g, g); }
 console.log("Alles in Ordnung: Spielablauf, Geheimhaltung und Rätsel geprüft.");
+// Beobachtungen werden gebraucht: Ohne Knödels Uhrzeit bleibt der Fall offen, mit ihr ist er eindeutig.
+{ const m = x => { const [h, n] = x.split(":"); return h * 60 + +n; }, tele = ["17:04", "17:12", "17:20", "17:27", "17:36"].map(m);
+  const can = (from, to) => { const r = ["rodel"]; for (let t = from; t <= to; t++) { if (!r.includes("knoedel") && t >= m("17:33") + 4) r.push("knoedel"); if (!r.includes("siegel") && (t >= m("17:36") + 6 || tele.some((a, i) => i < 4 && t >= a + 6 && t + 6 <= tele[i + 1]))) r.push("siegel"); } return r; };
+  a.strictEqual(can(m("17:05"), m("18:00")).length, 3); a.deepStrictEqual(can(m("17:05"), m("17:35")), ["rodel"]);
+  a.ok(!Object.values(PROBE.places).some(p => p.evidence.text.includes("17:35"))); a.ok(PROBE.roles.knoedel.obs.some(o => o.t.includes("17:35")));
+  console.log("Probespiel: nur mit Beobachtungen eindeutig lösbar."); }

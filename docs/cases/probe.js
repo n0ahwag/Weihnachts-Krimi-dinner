@@ -106,3 +106,9 @@ window.PROBE = {
   C.courses[1].talk = ["Ab jetzt darf eine Person lügen.", "Fragt alle noch einmal: Wo wart ihr nach fünf Uhr?", "Passt das noch zum Zeitplan? Verboten ist nur: „Warst du es?“"];
   C.courses[2].talk = ["Stellt eure letzte Frage.", "Geht dann gemeinsam die drei Schritte durch."];
 }
+// Beobachtungen sind nötig: Der Zeitpunkt des Feuers steht nicht in den Beweisen.
+{ const C = window.PROBE;
+  C.places.gasthaus.evidence.text = ["Uhrzeit: Um 17:05 Uhr lag die Zeitung noch neben dem Ofen.", "Wann das Feuer angezündet wurde, weiß Resi nicht. Vielleicht hat es jemand von euch gesehen?", "Spur: ein Streichholz mit grünem Kopf.", "Spur: gelbes Wachs, das nach Honig riecht.", "Fußweg zur Bäckerei: 4 Minuten."].join("\n");
+  C.steps = ["Wann brannte das Feuer schon? Der Beweis nennt nur den Anfang. Das Ende hat jemand von euch beobachtet.", "Wer konnte in dieser Zeit nicht im Gasthaus sein? Prüft die Alibis und Fußwege. Streicht diese Personen.", "Stimmt, was die übrige Person erzählt? Vergleicht es mit euren Beobachtungen und den Spuren am Ofen."];
+  C.tips[0] = "Knödel sah um 17:35 Uhr Rauch über dem Gasthaus. Es geschah also zwischen 17:05 und 17:35 Uhr. Wer war da nachweislich woanders?";
+}
