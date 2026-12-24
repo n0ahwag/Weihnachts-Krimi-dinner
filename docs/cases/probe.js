@@ -113,3 +113,10 @@ window.PROBE = {
   C.tips[0] = "Knödel sah um 17:35 Uhr Rauch über dem Gasthaus. Es geschah also zwischen 17:05 und 17:35 Uhr. Wer war da nachweislich woanders?";
 }
 { const P = window.PROBE.places; P.baeckerei.evidence.gain = "Knödel hat ein Alibi bis 17:33 Uhr. Und ihr wisst, wer grüne Streichhölzer besitzt."; P.postamt.evidence.gain = "Ihr könnt ausrechnen, ob Siegel zwischendurch im Gasthaus gewesen sein kann."; P.gasthaus.evidence.gain = "Ihr kennt den Anfang der Tatzeit und habt zwei Spuren."; }
+// Beweise als Dokumente, ohne Deutung
+{ const C = window.PROBE, E = (p, t, x) => C.places[p].evidence = { title: t, text: x.join("\n") };
+  E("baeckerei", "Bertas Kassenbuch", ["„15:40 Rodel: zwei Brötchen, eine Schachtel von den neuen grünen Streichhölzern, angeschrieben. 16:10 Siegel: Rosinenbrot und auch eine Schachtel von den grünen. 16:30 Kater vom Tresen gejagt.“", "„17:03 Knödel kommt, das Brot ist noch nicht fertig. Redet ohne Pause. 17:33 Brot fertig, Knödel geht. Hat wie immer rote Streichhölzer daheim und will keine neuen.“"]);
+  E("postamt", "Streifen vom Telegrafen", ["Alles von Siegel selbst getippt: „17:04 Glückwunsch an Tante Hedwig. 17:12 Schneehöhe an die Zeitung. 17:20 Noch einmal Tante Hedwig. 17:27 Bestellung, zwölf Bleistifte. 17:36 Leitung wackelt, mache Schluss.“", "Daneben hängt ein Zettel: „Zum Gasthaus 6 Minuten, zur Bäckerei 5 Minuten. Bitte nicht rennen, es ist glatt.“"]);
+  E("gasthaus", "Resis Zettel und der Ofen", ["Resi schreibt: „17:05 Stube abgeschlossen. Fenster zu, Zeitung auf der Holzkiste, Ofen aus. Danach zur Chorprobe, vier Minuten bis zur Bäckerei und noch zwei bis zum Pfarrhaus.“", "Im Ofen liegen Asche, ein Rest vom Los, ein Hosenknopf und ein Streichholz mit grünem Kopf. Auf der Holzkiste kleben ein Tropfen Kakao und frisches gelbes Wachs, das nach Honig riecht."]);
+  C.courses[2].talk = ["Stellt eure letzte Frage.", "Vergleicht Beweise, Karte und Zeitplan."];
+}

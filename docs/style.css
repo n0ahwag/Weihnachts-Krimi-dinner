@@ -70,6 +70,7 @@ fieldset{border:0;padding:0;margin:18px 0}.role{display:block;width:100%;text-al
 .meal.last .proof{font-size:.9em;margin:0}.meal.last .proof h2{margin:0 0 .3em}
 .obs{background:var(--paper);color:var(--ink);padding:14px 16px;border-radius:4px;margin:0 0 14px;border-left:8px solid #2f6b5a}.obs.geheim{border-left-color:#c8372d}.obs p{margin:.3em 0;font-size:1.1em}.obs small{display:block;margin-top:.4em;font-weight:700}
 .obs .time b{color:#8a2a1f}.obs .time li{border-color:#0002}aside .serve{font-size:1.1em}
-.gain{border:2px solid var(--gold);border-radius:4px;padding:10px 12px}
 .place aside .go{position:sticky;bottom:0;box-shadow:0 -10px 14px #10283c}.place aside{padding-bottom:16px}.place aside .serve{margin:.5em 0}
 .place aside .proof p{line-height:1.35}.place aside .serve{font-size:1em}
+.meal.last .menu h1{font-size:2.8em}.meal.last .proof{font-size:.82em;line-height:1.35;padding:.7em .9em}
+@media(min-width:1100px){.meal.last{grid-template-columns:minmax(260px,.75fr) 2.6fr;gap:22px;padding:22px 24px}.meal.last .proofs{grid-template-columns:repeat(3,1fr);align-items:start}.meal.last .menu h1{font-size:2.3em}}
