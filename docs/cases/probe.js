@@ -120,3 +120,7 @@ window.PROBE = {
   E("gasthaus", "Resis Zettel und der Ofen", ["Resi schreibt: „17:05 Stube abgeschlossen. Fenster zu, Zeitung auf der Holzkiste, Ofen aus. Danach zur Chorprobe, vier Minuten bis zur Bäckerei und noch zwei bis zum Pfarrhaus.“", "Im Ofen liegen Asche, ein Rest vom Los, ein Hosenknopf und ein Streichholz mit grünem Kopf. Auf der Holzkiste kleben ein Tropfen Kakao und frisches gelbes Wachs, das nach Honig riecht."]);
   C.courses[2].talk = ["Stellt eure letzte Frage.", "Vergleicht Beweise, Karte und Zeitplan."];
 }
+// Nichts verstecken, letzte Runde als Diskussion
+{ const C = window.PROBE; delete C.places.postamt.paper.hide; Object.assign(C.courses[2], { name: "Kurze Diskussionsrunde", serve: "Alle setzen sich an einen Tisch" });
+  C.narration.postamt = "Im Postamt stehen fünf Pakete und eine Waage, aber keine Gewichte. Der Dienstschrank geht nur mit fünf Ziffern auf. Nehmt Blatt B, beide Seiten, und rechnet.";
+  C.narration.course2 = "Setzt euch noch einmal zusammen. Das ist die letzte Gelegenheit zu reden. Vergleicht, was ihr gehört habt, mit dem, was ihr beweisen könnt."; }
