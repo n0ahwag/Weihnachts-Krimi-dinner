@@ -65,3 +65,6 @@ fieldset{border:0;padding:0;margin:18px 0}.role{display:block;width:100%;text-al
 .paper{display:flex;align-items:center;gap:1em;background:var(--red);color:#fff;border-radius:6px;padding:.7em 1em;margin-bottom:1em}.paper>b{font:600 3.4em/1 Grenze}.paper p{margin:0}
 .host .court .faces{gap:2%}.homebox h2{margin-top:1.2em}
 .or a{justify-self:center;padding:8px;color:inherit}
+.proof p{white-space:pre-line}.steps li{margin-bottom:.4em}.sus.s1{opacity:.65;text-decoration:line-through}.sus.s2{background:#c8372d;color:#fff}.tip{margin:.5em 0}
+.meal.last{display:grid;grid-template-columns:minmax(300px,1fr) 1.7fr;gap:28px;align-items:start;padding:26px 32px;overflow:auto}.meal.last .menu{max-width:none;padding:0;margin:0}.meal.last .proofs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.meal.last .proof{font-size:.9em;margin:0}.meal.last .proof h2{margin:0 0 .3em}

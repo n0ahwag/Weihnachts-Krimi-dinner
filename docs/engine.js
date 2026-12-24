@@ -25,6 +25,7 @@
     go(s, "place", now, place);
   }
   function note(p, C, place, kind) {
+    if (!(C.roles[p.role][kind] || {})[place]) return;
     if (!p.notes.some(n => n.place === place && n.kind === kind)) p.notes.push({ place, kind, text: C.roles[p.role][kind][place] });
   }
   function leader(s) {
@@ -68,7 +69,7 @@
         if (Object.keys(s.players).every(t => s.votes[t])) { const l = leader(s); if (l) visit(s, C, l, now); }
         return;
       case "solo":
-        if (!me || s.phase !== "map" || me.solo === s.chapter || !C.places[a.place] || locked(s, C, a.place) || me.notes.some(n => n.place === a.place && n.kind === "solo")) return;
+        if (!me || C.simple || s.phase !== "map" || me.solo === s.chapter || !C.places[a.place] || locked(s, C, a.place) || me.notes.some(n => n.place === a.place && n.kind === "solo")) return;
         me.solo = s.chapter; note(me, C, a.place, "solo"); return;
       case "envelope": if (me && s.phase === "course" && !me.opened.includes(s.course)) me.opened.push(s.course); return;
       case "open": if (host && P) s.open = P.objects.some(o => o.id === a.id) ? a.id : null; return;
@@ -104,6 +105,7 @@
       votes: count(s.votes), suspects: suspects(C), layout: C.layout, locked: Object.keys(C.places).filter(p => locked(s, C, p)), board: s.visited.map(p => Object.assign({ place: p }, C.places[p].evidence))
     };
     if (s.phase === "course") o.course = Object.assign({ n: s.course, of: C.courses.length }, C.courses[s.course]);
+    if (C.steps && (s.phase === "accuse" || s.phase === "course" && s.course === C.courses.length - 1)) { o.steps = C.steps; if (host) o.tips = C.tips; }
     if (s.phase === "place") {
       const P = C.places[s.place], z = pz(s, s.place);
       o.objects = P.objects; o.open = s.open; o.paper = P.paper || null;
@@ -113,7 +115,7 @@
     if (host) o.say = s.say && { id: s.say, n: s.sayN, text: C.narration[s.say] };
     if (me) {
       const r = C.roles[me.role];
-      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] || [r.twist] : null, vertraulich: s.phase === "course" && !r.envelopes[s.course], opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] || [], twist: r.envelopes[i] ? null : r.twist })) };
+      o.me = { role: me.role, name: me.name, char: r.name, job: r.job, look: r.look, about: r.about, profile: r.profile, alibi: r.alibi, people: r.people, memories: r.memories, secret: r.secret, notes: me.notes, soloLeft: !C.simple && s.phase === "map" && me.solo !== s.chapter, vote: s.votes[who] || null, accuse: s.accuse[who] || null, envelope: s.phase === "course" && me.opened.includes(s.course) ? r.envelopes[s.course] || [r.twist] : null, vertraulich: s.phase === "course" && !r.envelopes[s.course], opened: me.opened.map(i => ({ course: C.courses[i].name, text: r.envelopes[i] || [], twist: r.envelopes[i] ? null : r.twist })) };
     }
     return o;
   }
@@ -123,7 +125,7 @@
     const bad = [];
     for (const [k, p] of Object.entries(C.places)) {
       for (const [fact, src] of Object.entries(p.puzzle.needs)) if (!src.includes("public") && new Set(src).size < 2) bad.push(k + ": " + fact);
-      for (const [r, R] of Object.entries(C.roles)) if (!R.solo[k] || !R.group[k]) bad.push(r + ": Notiz fehlt für " + k);
+      for (const [r, R] of Object.entries(C.roles)) if (!C.simple && (!R.solo[k] || !R.group[k])) bad.push(r + ": Notiz fehlt für " + k);
       for (const n of [k, k + "_ok"]) if (!C.narration[n]) bad.push("Erzähltext fehlt: " + n);
     }
     for (const [r, R] of Object.entries(C.roles)) if (R.envelopes.length !== C.courses.length) bad.push(r + ": Umschläge");

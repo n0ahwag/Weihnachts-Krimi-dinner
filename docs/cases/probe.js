@@ -81,3 +81,17 @@ window.PROBE = {
       group: { baeckerei: ["Kein Plätzchen gibt es öfter als zweimal.", "Berta hat rote Augen vom Rauch."], postamt: ["Die Pakete heißen von links nach rechts A bis E.", "Auf der Waage liegt Staub."], gasthaus: ["Im Gitter zählt jede Zahl gefüllte Kästchen hintereinander.", "Neben dem Porträt ist die Tapete heller."] } }
   }
 };
+// Kurzfassung: wenige, kurze Beobachtungen und klar beschriftete Beweise
+{ const C = window.PROBE, R = C.roles, M = (k, m, a, b) => { R[k].memories = m; R[k].envelopes = [[a], null, [b]]; delete R[k].solo; delete R[k].group; };
+  C.simple = true;
+  M("knoedel", ["Du benutzt nur rote Streichhölzer.", "Du reibst deine Holzbretter mit Bienenwachs ein."], "Siegel hat heute nach der alten Zeitung gefragt.", "Beim Tischdecken war es in der Stube schon warm.");
+  M("rodel", ["In der Stube war es eiskalt. Du hast den Ofen angezündet. Das behältst du lieber für dich.", "Deine Kufen wachst du mit Bienenwachs."], "Siegel wusste sehr schnell, wie hoch der Gewinn ist.", "Knödel hat gefragt, warum es so warm ist.");
+  M("siegel", ["Du wolltest die alte Zeitung haben, wegen des Kreuzworträtsels. Das behältst du lieber für dich.", "Dein Siegellack ist rot und riecht nach Harz."], "Knödel hat Resi heute Morgen angebrüllt.", "Rodel hatte beim Fest als Einziger trockene Handschuhe.".replace("als Einziger ", "auffallend "));
+  const E = (p, t, x) => C.places[p].evidence = { title: t, text: x.join("\n") };
+  E("baeckerei", "Bertas Kassenbuch", ["Alibi: Knödel wartete von 17:03 bis 17:33 Uhr in der Bäckerei. Berta war dabei.", "Heute verkauft: grüne Streichhölzer an Rodel und an Siegel. Knödel kauft immer rote."]);
+  E("postamt", "Streifen vom Telegrafen", ["Uhrzeit: Siegel tippte selbst um 17:04, 17:12, 17:20, 17:27 und 17:36 Uhr.", "Fußweg zum Gasthaus: 6 Minuten hin und 6 Minuten zurück."]);
+  E("gasthaus", "Spuren am Ofen", ["Uhrzeit: Um 17:05 Uhr lag die Zeitung noch da. Um 17:35 Uhr brannte der Ofen.", "Spur: ein Streichholz mit grünem Kopf.", "Spur: gelbes Wachs, das nach Honig riecht.", "Fußweg zur Bäckerei: 4 Minuten."]);
+  C.steps = ["Wann wurde die Zeitung verbrannt? Sucht die zwei Uhrzeiten in den Beweisen.", "Wer konnte in dieser Zeit nicht im Gasthaus sein? Streicht diese Personen.", "Wer bleibt übrig? Vergleicht mit den Spuren am Ofen."];
+  C.tips = ["Es geschah zwischen 17:05 und 17:35 Uhr. Knödel war die ganze Zeit in der Bäckerei.", "Für Hin- und Rückweg braucht Siegel 12 Minuten. Zwischen zwei Telegrammen lagen nie mehr als 9."];
+  C.courses[1].talk = ["Ab jetzt darf eine Person lügen.", "Verboten ist nur eine Frage: „Warst du es?“"]; C.courses[2].talk = ["Geht gemeinsam die drei Schritte durch.", "Gleich wird abgestimmt."];
+}
